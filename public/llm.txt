@@ -1,0 +1,28 @@
+# Mining Discovery - AI Context & Guidelines (llm.txt)
+
+## Overview
+Mining Discovery is a premier news and media platform dedicated to the global mining industry. It provides real-time news, expert analysis, CEO and company profiles, industry reports, and live metal prices.
+
+## Core Features
+- **Daily News & Top Stories:** Aggregated and editorial news covering all aspects of the mining sector.
+- **Profiles:** Detailed directories for leading CEOs (`/ceo-profiles`) and Companies (`/company-profiles`).
+- **Media:** Digital magazines (`/magazine`) and newsletters (`/newsletter`).
+- **Live Metal Prices:** Real-time commodity tracking (Gold, Silver, Copper, Platinum, etc.).
+- **User Engagement:** Services for companies to submit their news (`/submit-news`) and advertising opportunities (`/services`).
+
+## Architecture & Tech Stack
+- **Frontend:** Next.js 16 (App Router)
+- **Styling:** Tailwind CSS (Strict adherence to design tokens; no inline styles or hardcoded hex colors).
+- **Backend:** Headless Strapi CMS (Accessed via tokenized API client at `services/api/client.ts`).
+- **Language:** Strict TypeScript.
+
+## API & Data Fetching
+- All API interactions are centralized in the `services/api/` directory.
+- `strapiGet` and `strapiPost` automatically inject the required `Authorization: Bearer <STRAPI_API_TOKEN>` header.
+- External data (like metal prices) is fetched server-side to protect API keys.
+
+## Development Rules for AI Agents
+1. **Design System:** Always use Tailwind design tokens. Do not use hardcoded pixel values or colors.
+2. **Server-First:** Default to React Server Components (RSC). Use `"use client"` only when interactivity (hooks, state, browser APIs) is explicitly required.
+3. **No Direct Fetches:** Never use raw `fetch()` calls inside UI components. Always use the centralized `services/api/` methods.
+4. **Performance:** Utilize `next/image` (`OptimizedImage.tsx`) with appropriate `sizes` and `priority` props for LCP images.

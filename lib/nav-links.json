@@ -1,0 +1,64 @@
+{
+  "mainNav": [
+    {
+      "href": "/about-us",
+      "label": "About Us"
+    },
+    {
+      "href": "/news",
+      "label": "News"
+    },
+    {
+      "href": "/magazine",
+      "label": "Digital Editions"
+    },
+    {
+      "href": "/daily-newsletter",
+      "label": "Daily Newsletter"
+    },
+    {
+      "href": "/services",
+      "label": "Services"
+    },
+    {
+      "href": "/contact",
+      "label": "Contact Us"
+    }
+  ],
+  "socialLinks": [
+    {
+      "key": "facebook",
+      "label": "Facebook",
+      "href": "https://www.facebook.com/share/17woBUaJqG/?mibextid=wwXIfr"
+    },
+    {
+      "key": "twitter",
+      "label": "Twitter / X",
+      "href": "https://x.com/MiningDiscovery?s=20"
+    },
+    {
+      "key": "instagram",
+      "label": "Instagram",
+      "href": "https://www.instagram.com/miningdiscovery?igsh=cGp6ZzdtNWJlbHUw"
+    },
+    {
+      "key": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/miningdiscovery/"
+    },
+    {
+      "key": "youtube",
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@miningdiscovery"
+    },
+    {
+      "key": "substack",
+      "label": "Substack",
+      "href": "https://miningdiscovery.substack.com/?utm_source=global-search"
+    }
+  ],
+  "submitNews": {
+    "href": "/submit-news",
+    "label": "Start Your Journey"
+  }
+}

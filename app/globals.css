@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+:root {
+  --brand-ink: #382010;
+  --brand-bronze: #8a6728;
+  --brand-gold: #a88848; /* ★ Golden – headline / accent colour */
+  --brand-sand: #ccb285;
+  --brand-cream: #efe2c4;
+  --brand-navy: #081121; /* ★ Royal Blue – Trending bar & primary dark bg */
+  --brand-beige: #f2ede6;
+  --brand-body: #4b5563; /* ★ Grey – body / paragraph text (updated for WCAG AA contrast) */
+  --brand-ticker-bg: #d3daf2; /* ★ Light Blue – Latest News ticker band */
+  --brand-meta: #4b5563; /* ★ Light Grey – date, time & metadata labels (updated for WCAG AA contrast) */
+
+  /* Editorial Redesign Tokens */
+  --editorial-text: #202020;
+  --editorial-secondary: #555555;
+  --editorial-meta: #757575;
+  --editorial-border: #e2e2e2;
+  --editorial-surface: #f7f7f7;
+
+  --background: #ffffff;
+  --foreground: var(--brand-body);
+  --navy: var(--brand-navy);
+  --coral: var(--brand-gold);
+  --gray-900: #183354;
+  --gray-700: #545e69;
+  --gray-500: #6d757f;
+  --gray-400: #c7d2e0;
+  --gray-300: #cfcfcf;
+  --gray-200: #dfdfdf;
+  --gray-100: #f9f9f9;
+  --white: #ffffff;
+  --surface-muted: #f9f9f7;
+  --teal-bg: #e8f1f1;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-coral: var(--coral);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-bronze: var(--brand-bronze);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-beige: var(--brand-beige);
+  --color-brand-body: var(--brand-body);
+  --color-brand-ticker-bg: var(--brand-ticker-bg);
+  --color-brand-meta: var(--brand-meta);
+  --color-gray-900: var(--gray-900);
+  --color-gray-700: var(--gray-700);
+  --color-gray-500: var(--gray-500);
+  --color-gray-400: var(--gray-400);
+  --color-gray-300: var(--gray-300);
+  --color-gray-200: var(--gray-200);
+  --color-gray-100: var(--gray-100);
+  --color-white: var(--white);
+  --color-surface-muted: var(--surface-muted);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-sand: var(--brand-sand);
+  --color-teal-50: var(--teal-bg);
+  --color-amber-50: var(--brand-cream);
+  --color-editorial-text: var(--editorial-text);
+  --color-editorial-secondary: var(--editorial-secondary);
+  --color-editorial-meta: var(--editorial-meta);
+  --color-editorial-border: var(--editorial-border);
+  --color-editorial-surface: var(--editorial-surface);
+
+  /* Fluid Typography */
+  --text-micro: clamp(0.625rem, 0.5vw + 0.5rem, 0.75rem);
+  --text-mini: clamp(0.75rem, 0.6vw + 0.6rem, 0.8125rem);
+  --text-fluid-base: clamp(1rem, 1vw + 0.75rem, 1.125rem);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  /* Anchor/TOC jumps land below the 72px sticky header */
+  scroll-padding-top: 96px;
+}
+
+.homepage-container {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .editorial-grid {
+    grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .editorial-grid {
+    grid-template-columns: minmax(0, 20fr) minmax(0, 48fr) minmax(0, 32fr);
+    gap: 28px;
+  }
+}
+*:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--gray-200);
+  border-radius: 20px;
+}
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: var(--gray-300);
+}
+
+@keyframes news-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-news-ticker {
+  animation: news-ticker 70s linear infinite;
+  contain: layout;
+}
+.animate-news-ticker:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.animate-marquee {
+  animation: marquee var(--duration, 30s) linear infinite;
+  contain: layout;
+}
+.animate-marquee-reverse {
+  animation: marquee-reverse var(--duration, 30s) linear infinite;
+  contain: layout;
+}
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration, 30s) linear infinite;
+  contain: layout;
+}
+.pause-on-hover:hover .animate-marquee,
+.pause-on-hover:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin-slow-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes gradient-x {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+.animate-spin-slow-reverse {
+  animation: spin-slow-reverse 45s linear infinite;
+}
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 5s ease infinite;
+}
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-slide-in {
+  animation: fade-slide-in 0.5s ease 0.15s both;
+}
+
+/* Respect users who ask their OS to reduce motion (WCAG 2.3.3 / 2.2.2).
+   Stops the continuously-running ticker/marquee/spin/gradient animations
+   and collapses interaction-triggered transitions for people with
+   vestibular/motion sensitivity. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
