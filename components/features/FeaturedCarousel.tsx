@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import StoryActions from "@/components/features/StoryActions";
 import type { NewsArticle } from "@/services/api/news";
 
 interface FeaturedCarouselProps {
@@ -13,10 +14,24 @@ interface FeaturedCarouselProps {
 
 export default function FeaturedCarousel({ slides, relatedPool = [] }: FeaturedCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const safeIndex = activeIndex < slides.length ? activeIndex : 0;
+
+  useEffect(() => {
+    if (slides.length <= 1 || isPaused || isHovered) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % slides.length);
+    }, 6500);
+
+    return () => clearInterval(timer);
+  }, [slides.length, isPaused, isHovered]);
 
   if (slides.length === 0) return null;
 
-  const safeIndex = activeIndex < slides.length ? activeIndex : 0;
   const active = slides[safeIndex];
 
   const handlePrev = () => {
@@ -27,6 +42,16 @@ export default function FeaturedCarousel({ slides, relatedPool = [] }: FeaturedC
     setActiveIndex((prev) => (prev < slides.length - 1 ? prev + 1 : 0));
   };
 
+  const handleKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      handlePrev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      handleNext();
+    }
+  };
+
   // Pick up to 3 genuine related stories in the same category (excluding active)
   const sameCategoryRelated = relatedPool.filter(
     (item) => item.documentId !== active.documentId && item.categorySlug === active.categorySlug
@@ -34,11 +59,27 @@ export default function FeaturedCarousel({ slides, relatedPool = [] }: FeaturedC
   const relatedLinks = sameCategoryRelated.slice(0, 3);
 
   return (
-    <article className="pb-6">
-      <div className="text-brand-bronze mb-1.5 flex items-center gap-2 text-xs font-semibold">
-        <Link href={`/news?category=${active.categorySlug}`} className="hover:underline">
+    <article
+      className="pb-6"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onKeyDown={handleKeyDown}
+    >
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <Link
+          href={`/news?category=${active.categorySlug}`}
+          className="text-brand-bronze text-xs font-semibold hover:underline"
+        >
           {active.category}
         </Link>
+        <StoryActions
+          story={{
+            slug: active.slug,
+            title: active.title,
+            category: active.category,
+            date: active.date,
+          }}
+        />
       </div>
 
       <h2 className="text-editorial-text text-[26px] leading-[1.22] font-bold tracking-tight sm:text-[32px] xl:text-[34px]">
@@ -83,7 +124,7 @@ export default function FeaturedCarousel({ slides, relatedPool = [] }: FeaturedC
 
       {slides.length > 1 && (
         <div
-          className="border-editorial-border mt-3 flex items-center justify-center gap-4 border-b pb-3"
+          className="border-editorial-border mt-3 flex items-center justify-center gap-3 border-b pb-3"
           role="region"
           aria-label="Featured stories navigation"
         >
@@ -104,6 +145,7 @@ export default function FeaturedCarousel({ slides, relatedPool = [] }: FeaturedC
                   key={slide.documentId}
                   type="button"
                   onClick={() => setActiveIndex(index)}
+                  title={slide.title}
                   aria-label={`Show featured story ${index + 1}: ${slide.title}`}
                   aria-current={isCurrent ? "true" : undefined}
                   className={`inline-flex size-7 items-center justify-center border-b-2 text-xs font-semibold transition-colors ${
@@ -125,6 +167,19 @@ export default function FeaturedCarousel({ slides, relatedPool = [] }: FeaturedC
             className="text-editorial-secondary hover:bg-editorial-surface hover:text-editorial-text inline-flex size-8 items-center justify-center rounded-sm transition-colors"
           >
             <ChevronRight className="size-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsPaused((prev) => !prev)}
+            aria-label={
+              isPaused ? "Resume featured story rotation" : "Pause featured story rotation"
+            }
+            aria-pressed={isPaused}
+            title={isPaused ? "Resume rotation" : "Pause rotation"}
+            className="border-editorial-border text-editorial-meta hover:border-brand-navy hover:text-editorial-text ml-1 inline-flex size-7 items-center justify-center rounded-sm border transition-colors"
+          >
+            {isPaused ? <Play className="size-3" /> : <Pause className="size-3" />}
           </button>
         </div>
       )}

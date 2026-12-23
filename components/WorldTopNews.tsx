@@ -1,9 +1,9 @@
-import { ArrowRight, BookOpen, FileText, Layers } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import OptimizedImage from "./ui/OptimizedImage";
 import NewsletterCard from "./ui/NewsletterCard";
 import AnimatedAdBanner from "@/components/features/AnimatedAdBanner";
+import SidebarResourcesTabs from "@/components/features/SidebarResourcesTabs";
 import type { NewsArticle, CategoryWithArticles } from "@/services/api/news";
 import type { Advertisement } from "@/services/api/advertisements";
 import type { Magazine } from "@/services/api/magazines";
@@ -439,127 +439,7 @@ export default function WorldTopNews({
               </div>
             )}
 
-            {magazines.length > 0 && (
-              <div>
-                <SectionHeading title="Latest Magazine" href="/magazine" />
-                <div className="divide-editorial-border divide-y">
-                  {magazines.map((mag) => (
-                    <Link
-                      key={mag.documentId}
-                      href={`/magazine/${mag.documentId}`}
-                      className="group flex items-start gap-3.5 py-4 first:pt-0 last:pb-0"
-                    >
-                      <div className="border-editorial-border bg-editorial-surface relative aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-[2px] border">
-                        {mag.coverImage ? (
-                          <Image
-                            src={mag.coverImage}
-                            alt={mag.title}
-                            fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                            sizes="56px"
-                          />
-                        ) : (
-                          <div className="flex h-full items-center justify-center">
-                            <BookOpen className="text-editorial-meta size-5" />
-                          </div>
-                        )}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <span className="text-brand-bronze text-xs font-semibold">Magazine</span>
-                        <h3 className="text-editorial-text mt-0.5 line-clamp-2 text-[15px] leading-snug font-bold group-hover:underline">
-                          {mag.title}
-                        </h3>
-                        {mag.publishDate && (
-                          <time className="text-editorial-meta mt-1 block text-xs">
-                            {mag.publishDate}
-                          </time>
-                        )}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {projects.length > 0 && (
-              <div>
-                <SectionHeading title="Projects" />
-                <div className="divide-editorial-border divide-y">
-                  {projects.map((p) => (
-                    <div
-                      key={p.documentId}
-                      className="flex items-start gap-3.5 py-4 first:pt-0 last:pb-0"
-                    >
-                      <div className="bg-editorial-surface relative aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-[4px]">
-                        {p.image ? (
-                          <Image
-                            src={p.image}
-                            alt={p.title}
-                            fill
-                            className="object-cover"
-                            sizes="80px"
-                          />
-                        ) : (
-                          <div className="flex h-full items-center justify-center">
-                            <Layers className="text-editorial-meta size-5" />
-                          </div>
-                        )}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <span className="text-brand-bronze text-xs font-semibold">Project</span>
-                        <h3 className="text-editorial-text mt-0.5 line-clamp-2 text-[15px] leading-snug font-bold">
-                          {p.title}
-                        </h3>
-                        {p.description && (
-                          <p className="text-editorial-secondary mt-1 line-clamp-2 text-xs leading-relaxed">
-                            {p.description}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {reports.length > 0 && (
-              <div>
-                <SectionHeading title="Reports" />
-                <div className="divide-editorial-border divide-y">
-                  {reports.map((r) => (
-                    <div
-                      key={r.documentId}
-                      className="flex items-start gap-3.5 py-4 first:pt-0 last:pb-0"
-                    >
-                      <div className="bg-editorial-surface relative aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-[4px]">
-                        {r.image ? (
-                          <Image
-                            src={r.image}
-                            alt={r.title}
-                            fill
-                            className="object-cover"
-                            sizes="80px"
-                          />
-                        ) : (
-                          <div className="flex h-full items-center justify-center">
-                            <FileText className="text-editorial-meta size-5" />
-                          </div>
-                        )}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <span className="text-brand-bronze text-xs font-semibold">Report</span>
-                        <h3 className="text-editorial-text mt-0.5 line-clamp-2 text-[15px] leading-snug font-bold">
-                          {r.title}
-                        </h3>
-                        {r.date && (
-                          <time className="text-editorial-meta mt-1 block text-xs">{r.date}</time>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            <SidebarResourcesTabs magazines={magazines} projects={projects} reports={reports} />
           </aside>
         </div>
       </div>

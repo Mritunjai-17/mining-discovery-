@@ -1,7 +1,9 @@
 import Link from "next/link";
 import OptimizedImage from "./ui/OptimizedImage";
 import FeaturedCarousel from "@/components/features/FeaturedCarousel";
-import CategorySection from "@/components/features/CategorySection";
+import CategoryExplorer from "@/components/features/CategoryExplorer";
+import LatestNewsFeed from "@/components/features/LatestNewsFeed";
+import StoryActions from "@/components/features/StoryActions";
 import AnimatedAdBanner from "@/components/features/AnimatedAdBanner";
 import type { NewsArticle, CategoryWithArticles } from "@/services/api/news";
 import type { Advertisement } from "@/services/api/advertisements";
@@ -12,38 +14,28 @@ interface NewsSectionProps {
   ads?: Advertisement[];
 }
 
-function LatestNewsItem({ article }: { article: NewsArticle }) {
-  return (
-    <article className="border-editorial-border border-b py-4 first:pt-2 last:border-b-0">
-      <Link
-        href={`/news?category=${article.categorySlug}`}
-        className="text-brand-bronze text-xs font-semibold hover:underline"
-      >
-        {article.category}
-      </Link>
-      <h3 className="text-editorial-text mt-1 text-[16px] leading-[1.4] font-bold">
-        <Link href={`/news/${article.slug}`} className="hover:underline">
-          {article.title}
-        </Link>
-      </h3>
-      {article.date && (
-        <time className="text-editorial-meta mt-1.5 block text-xs">{article.date}</time>
-      )}
-    </article>
-  );
-}
-
 function CentreSupportingStory({ article }: { article: NewsArticle }) {
   return (
     <article className="border-editorial-border border-t pt-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
-          <Link
-            href={`/news?category=${article.categorySlug}`}
-            className="text-brand-bronze text-xs font-semibold hover:underline"
-          >
-            {article.category}
-          </Link>
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              href={`/news?category=${article.categorySlug}`}
+              className="text-brand-bronze text-xs font-semibold hover:underline"
+            >
+              {article.category}
+            </Link>
+            <StoryActions
+              compact
+              story={{
+                slug: article.slug,
+                title: article.title,
+                category: article.category,
+                date: article.date,
+              }}
+            />
+          </div>
           <h3 className="text-editorial-text mt-1 text-xl leading-[1.28] font-bold sm:text-[22px]">
             <Link href={`/news/${article.slug}`} className="hover:underline">
               {article.title}
@@ -151,8 +143,13 @@ export default function NewsSection({
   // Partition articles cleanly without artificial duplication
   const featuredSlides = articles.slice(0, 3);
   const supportingStories = articles.slice(3, 5);
-  const latestNews = articles.slice(5, 11);
+  const baseLatest = articles.slice(5, 11);
   const rightStories = articles.slice(11, 16);
+
+  // Additional unique latest items for "Show more latest" expansion
+  const usedIds = new Set(articles.slice(0, 16).map((a) => a.documentId));
+  const extraLatest = articles.slice(16).filter((a) => !usedIds.has(a.documentId));
+  const latestNews = [...baseLatest, ...extraLatest];
 
   const rightFeatured = rightStories.slice(0, 2);
   const rightCompact = rightStories.slice(2);
@@ -187,22 +184,7 @@ export default function NewsSection({
               aria-label="Latest News"
               className="border-editorial-border border-t pt-6 md:col-span-2 md:row-start-2 xl:col-span-1 xl:col-start-1 xl:row-start-1 xl:border-t-0 xl:pt-0"
             >
-              <div className="border-editorial-border flex items-baseline justify-between border-b pb-2.5">
-                <h2 className="text-brand-navy text-[21px] font-bold tracking-tight">
-                  Latest <span className="text-brand-bronze">News</span>
-                </h2>
-                <Link
-                  href="/news"
-                  className="text-editorial-secondary hover:text-brand-navy text-xs font-semibold hover:underline"
-                >
-                  All news
-                </Link>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8 xl:grid-cols-1">
-                {latestNews.map((article) => (
-                  <LatestNewsItem key={article.documentId} article={article} />
-                ))}
-              </div>
+              <LatestNewsFeed articles={latestNews} initialCount={6} />
             </aside>
           )}
 
@@ -262,20 +244,8 @@ export default function NewsSection({
           </div>
         )}
 
-        {/* Primary Category Sections */}
-        {categoryData.length > 0 && (
-          <div className="divide-editorial-border mt-4 divide-y">
-            {categoryData.map((cat, index) => (
-              <CategorySection
-                key={cat.category.id}
-                categoryName={cat.category.category}
-                categorySlug={cat.category.slug}
-                articles={cat.articles}
-                variant={index % 2 === 1 ? "grid" : "split"}
-              />
-            ))}
-          </div>
-        )}
+        {/* Primary Category Sections with Interactive Sector Tabs */}
+        <CategoryExplorer categories={categoryData} />
       </div>
     </section>
   );
