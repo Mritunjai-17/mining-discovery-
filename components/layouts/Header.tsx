@@ -13,16 +13,16 @@ export default async function Header() {
   return (
     <header className="border-editorial-border sticky top-0 z-50 h-[72px] w-full border-b bg-white">
       <div className="homepage-container flex h-full items-center justify-between gap-4 xl:gap-6">
-        <div className="flex h-full items-center gap-6 xl:gap-8">
+        <div className="flex h-full min-w-0 items-center gap-6 lg:gap-4 xl:gap-6 2xl:gap-8">
           <BrandLogo
-            className="w-32 shrink-0 sm:w-36 lg:w-40"
+            className="w-32 shrink-0 sm:w-36 lg:w-28 xl:w-36 2xl:w-40"
             imageClassName="max-h-12 object-contain"
             preload
           />
           <HeaderNav categories={categories} />
         </div>
 
-        <div className="flex items-center gap-3 xl:gap-4">
+        <div className="flex shrink-0 items-center gap-3 xl:gap-4">
           <div className="hidden sm:block">
             <ArticleSearch />
           </div>

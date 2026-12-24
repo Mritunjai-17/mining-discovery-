@@ -33,7 +33,7 @@ export default function HeaderNav({ categories }: HeaderNavProps) {
   return (
     <nav
       aria-label="Primary navigation"
-      className="hidden h-full items-center gap-1 lg:flex xl:gap-2"
+      className="hidden h-full items-center gap-1 lg:flex 2xl:gap-2"
     >
       {NAVIGATION_LINKS.map((link) => {
         const active = isRouteActive(pathname, link.href);
@@ -105,7 +105,7 @@ export default function HeaderNav({ categories }: HeaderNavProps) {
           <Link
             key={link.href}
             href={link.href}
-            className={`flex h-full items-center border-b-2 px-2.5 text-[13px] font-semibold whitespace-nowrap transition-colors xl:px-3 xl:text-sm ${
+            className={`flex h-full items-center border-b-2 px-2 text-[13px] font-semibold whitespace-nowrap transition-colors xl:px-2.5 xl:text-sm 2xl:px-3 ${
               active
                 ? "border-brand-gold text-brand-navy"
                 : "text-editorial-text hover:text-brand-bronze border-transparent"

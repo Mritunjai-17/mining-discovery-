@@ -51,7 +51,7 @@ export default function NavDropdown({ href, label, isActive = false, children }:
             setOpen(true);
           }
         }}
-        className={`flex h-full items-center gap-1 border-b-2 px-2.5 text-[13px] font-semibold whitespace-nowrap transition-colors xl:px-3 xl:text-sm ${
+        className={`flex h-full items-center gap-1 border-b-2 px-2 text-[13px] font-semibold whitespace-nowrap transition-colors xl:px-2.5 xl:text-sm 2xl:px-3 ${
           isActive
             ? "border-brand-gold text-brand-navy"
             : "text-editorial-text hover:text-brand-bronze group-hover:text-brand-bronze border-transparent"

@@ -88,7 +88,7 @@ export default function Footer() {
               <div className="bg-coral mb-2 h-1 w-8" />
               <h3 className="text-navy text-xl font-extrabold capitalize">Follow Us</h3>
             </div>
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.key}
