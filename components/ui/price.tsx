@@ -99,6 +99,8 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
         <Button
           className={cn(
             "w-full rounded-xl py-6 text-micro font-black tracking-widest uppercase shadow-lg transition-transform active:scale-95",
+            // Filled buttons get a transparent border so they match the outlined ones' height.
+            (isCurrentPlan || variant === "popular") && "border-2 border-transparent",
             variant === "popular" &&
               !isCurrentPlan &&
               "bg-brand-gold text-brand-navy hover:bg-brand-sand hover:text-brand-navy"

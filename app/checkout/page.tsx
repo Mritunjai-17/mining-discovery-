@@ -150,7 +150,7 @@ function CheckoutForm({ planName, amount, order, isRazorpayReady }: CheckoutForm
         {isProcessing ? "Processing..." : `Pay ${formatAmount(amount, order.currency)}`}
       </Button>
 
-      <div className="flex items-center justify-center gap-2 text-xs font-medium text-gray-400">
+      <div className="flex items-center justify-center gap-2 text-xs font-medium text-gray-600">
         <Lock size={12} />
         <span>Secured by Razorpay · 256-bit SSL encryption</span>
       </div>
@@ -225,7 +225,7 @@ function CheckoutContent() {
           {/* ── Order Summary ── */}
           <div className="flex flex-col gap-6">
             <div>
-              <p className="text-micro font-black tracking-widest text-brand-gold uppercase mb-2">
+              <p className="text-micro font-black tracking-widest text-brand-bronze uppercase mb-2">
                 Order Summary
               </p>
               <h1 className="text-3xl font-black tracking-tighter text-navy uppercase lg:text-4xl">

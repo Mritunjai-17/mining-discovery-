@@ -79,6 +79,13 @@ export default function Modal({
       const first = items[0];
       const last = items[items.length - 1];
       const active = document.activeElement;
+      // Focus ended up outside the dialog (e.g. it opened on a timer while the
+      // user was mid-page): pull it back in rather than tabbing the page behind.
+      if (!panel.contains(active)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return;
+      }
       if (e.shiftKey && (active === first || active === panel)) {
         e.preventDefault();
         last.focus();
@@ -92,7 +99,8 @@ export default function Modal({
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
-      restoreFocusRef.current?.focus?.();
+      const restore = restoreFocusRef.current;
+      if (restore?.isConnected) restore.focus();
     };
   }, [open]);
 
