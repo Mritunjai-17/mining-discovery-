@@ -284,3 +284,138 @@ export async function getMetalPrices(): Promise<MetalPrice[]> {
     } satisfies MetalPrice;
   }).filter((m): m is MetalPrice => m !== null);
 }
+
+/* ────────────────────────────────────────────────────────────────────────────
+ * Historical series for the metal price chart
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+export interface MetalChartSeries {
+  symbol: string;
+  name: string;
+  unit: string;
+  /** USD price per date in `MetalChartData.dates`; null where the API had no value. */
+  prices: (number | null)[];
+  /** Latest available USD price, or null when the "latest" call failed. */
+  current: number | null;
+}
+
+export interface MetalChartData {
+  /** Ascending YYYY-MM-DD dates shared by every series. */
+  dates: string[];
+  metals: MetalChartSeries[];
+}
+
+interface MetalTimeframeResponse {
+  success?: boolean;
+  // Keyed by date, then by "USD<SYMBOL>" (USD price) and/or "<SYMBOL>" (units per USD).
+  rates?: Record<string, Record<string, number>>;
+}
+
+// Symbols shown in the chart, in display order.
+const CHART_SYMBOLS = ["XAU", "XAG", "XPT", "XPD"];
+
+// How many full calendar years of history to request before the rolling year.
+const CHART_HISTORY_YEARS = 5;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const THIRTY_DAYS_S = 30 * 24 * 60 * 60;
+
+// metalpriceapi.com's "timeframe" endpoint returns one rate set per day for a
+// date range of at most 365 days.
+async function fetchTimeframe(
+  start: string,
+  end: string,
+  apiKey: string,
+  revalidate: number
+): Promise<Record<string, Record<string, number>> | null> {
+  try {
+    const res = await fetch(
+      `${API_BASE}/timeframe?api_key=${apiKey}&start_date=${start}&end_date=${end}&base=USD&currencies=${CHART_SYMBOLS.join(",")}`,
+      { next: { revalidate } }
+    );
+    if (!res.ok) return null;
+
+    const json: MetalTimeframeResponse = await res.json();
+    if (!json.success || !json.rates) return null;
+
+    return json.rates;
+  } catch {
+    return null;
+  }
+}
+
+function usdPrice(rates: Record<string, number> | undefined, symbol: string): number | null {
+  if (!rates) return null;
+  const direct = rates[`USD${symbol}`];
+  if (direct > 0) return Math.round(direct * 100) / 100;
+  const inverse = rates[symbol];
+  if (inverse > 0) return Math.round((1 / inverse) * 100) / 100;
+  return null;
+}
+
+/**
+ * Daily history for the chart metals, straight from metalpriceapi.com.
+ *
+ * Request budget (free plan: 100/month): the rolling last-365-days window is
+ * refreshed once a day, and each earlier calendar year uses a fixed URL cached
+ * for 30 days, so history costs about one request a day plus a handful a month.
+ *
+ * Returns null when there is no API key or the plan does not serve history, so
+ * callers can fall back instead of showing invented data.
+ */
+export async function getMetalChartData(): Promise<MetalChartData | null> {
+  const apiKey = process.env.METAL_PRICE_API_KEY;
+  if (!apiKey) return null;
+
+  const now = new Date();
+  const thisYear = now.getUTCFullYear();
+
+  const olderYears = Array.from({ length: CHART_HISTORY_YEARS }, (_, i) => thisYear - 1 - i);
+
+  const [latest, recent, ...older] = await Promise.all([
+    fetchRates("latest", apiKey),
+    fetchTimeframe(utcDateOffset(364), utcDateOffset(0), apiKey, 86400),
+    ...olderYears.map((year) => {
+      const start = Date.UTC(year, 0, 1);
+      // Keep within the 365-day limit in leap years.
+      const end = Math.min(Date.UTC(year, 11, 31), start + 364 * DAY_MS);
+      return fetchTimeframe(
+        new Date(start).toISOString().slice(0, 10),
+        new Date(end).toISOString().slice(0, 10),
+        apiKey,
+        THIRTY_DAYS_S
+      );
+    }),
+  ]);
+
+  // The rolling year is the minimum needed for a meaningful chart.
+  if (!recent) return null;
+
+  const byDate = new Map<string, Record<string, number>>();
+  for (const window of [...older, recent]) {
+    if (!window) continue;
+    for (const [date, rates] of Object.entries(window)) byDate.set(date, rates);
+  }
+
+  // Daily points for the last year; one point a week (Friday) before that, to
+  // keep the payload small on every page.
+  const dailyFrom = utcDateOffset(365);
+  const dates = [...byDate.keys()]
+    .sort()
+    .filter((date) => date >= dailyFrom || new Date(`${date}T00:00:00Z`).getUTCDay() === 5);
+
+  const metals = CHART_SYMBOLS.map((symbol): MetalChartSeries => {
+    const meta = METAL_META[symbol];
+    return {
+      symbol,
+      name: meta.name,
+      unit: meta.unit,
+      prices: dates.map((date) => usdPrice(byDate.get(date), symbol)),
+      current: usdPrice(latest ?? undefined, symbol),
+    };
+  }).filter((metal) => metal.prices.filter((p) => p !== null).length >= 2);
+
+  if (metals.length === 0) return null;
+
+  return { dates, metals };
+}

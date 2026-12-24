@@ -3,7 +3,7 @@ import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layouts/Header";
 import Footer from "@/components/layouts/Footer";
-import Ticker from "@/components/layouts/Ticker";
+import MetalPriceChart from "@/components/layouts/MetalPriceChart";
 import NewsletterSubscribe from "@/components/NewsletterSubscribe";
 import NewsletterPopup from "@/components/features/NewsletterPopup";
 import ConditionalNewsTicker from "@/components/features/ConditionalNewsTicker";
@@ -97,7 +97,7 @@ export default async function RootLayout({
         <JsonLd data={websiteJsonLd} />
         <div className="flex min-h-screen w-full flex-col">
           <Header />
-          <Ticker />
+          <MetalPriceChart />
           <ConditionalNewsTicker articles={await getNewsArticles(10)} />
           <div className="flex-1">{children}</div>
           <TrustedBrands />
