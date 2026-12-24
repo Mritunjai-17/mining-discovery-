@@ -71,7 +71,7 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
         whileHover={shouldReduceMotion ? undefined : { scale: 1.02, transition: { duration: 0.2 } }}
       >
         {variant === 'popular' && (
-          <div className="absolute top-0 right-8 -translate-y-1/2 bg-brand-gold text-white text-xs font-black tracking-widest px-4 py-1.5 rounded-full uppercase">
+          <div className="absolute top-0 right-8 -translate-y-1/2 bg-brand-gold text-brand-navy text-xs font-black tracking-widest px-4 py-1.5 rounded-full uppercase">
             Popular
           </div>
         )}
@@ -99,9 +99,11 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
         <Button
           className={cn(
             "w-full rounded-xl py-6 text-micro font-black tracking-widest uppercase shadow-lg transition-transform active:scale-95",
+            // Filled buttons get a transparent border so they match the outlined ones' height.
+            (isCurrentPlan || variant === "popular") && "border-2 border-transparent",
             variant === "popular" &&
               !isCurrentPlan &&
-              "bg-brand-gold text-white hover:bg-brand-gold hover:text-white"
+              "bg-brand-gold text-brand-navy hover:bg-brand-sand hover:text-brand-navy"
           )}
           variant={isCurrentPlan ? 'secondary' : variant === 'popular' ? 'primary' : 'outline'}
           disabled={isCurrentPlan}
@@ -126,7 +128,7 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="mt-6 flex items-center justify-center gap-2 text-sm font-bold text-brand-gold hover:text-brand-gold/80 transition-colors w-full"
+            className="mt-6 flex items-center justify-center gap-2 text-sm font-bold text-brand-bronze hover:text-brand-bronze/80 transition-colors w-full"
           >
             {isExpanded ? (
               <>

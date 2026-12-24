@@ -90,7 +90,7 @@ export default function DocumentCard({
           )}
 
           {badge && (
-            <span className="bg-coral absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold text-white shadow-sm">
+            <span className="bg-coral absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold text-navy shadow-sm">
               {badge}
             </span>
           )}
@@ -182,7 +182,7 @@ export default function DocumentCard({
                 </div>
 
                 {badge && (
-                  <span className="bg-coral absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-bold text-white shadow-sm">
+                  <span className="bg-coral absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-bold text-navy shadow-sm">
                     {badge}
                   </span>
                 )}
@@ -212,7 +212,6 @@ export default function DocumentCard({
                   {subtitle && (
                     <p className="text-coral mt-1 text-sm font-semibold">{subtitle}</p>
                   )}
-                  <div className="bg-brand-gold mt-4 h-0.5 w-10 rounded-full" />
                 </div>
 
                 {description ? (

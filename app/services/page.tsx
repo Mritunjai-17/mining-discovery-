@@ -38,7 +38,7 @@ export default function ServicesPage() {
               >
                 <div
                   className={`group relative p-10 flex flex-col h-full transition-all duration-500 hover:-translate-y-2 rounded-sm border cursor-pointer ${service.color === 'gold'
-                      ? 'bg-brand-gold border-brand-gold/20 shadow-[0_20px_50px_rgba(168,136,72,0.15)]'
+                      ? 'bg-brand-gold border-brand-gold/20 shadow-[0_20px_50px_rgba(183,147,71,0.15)]'
                       : 'bg-navy border-white/5 shadow-[0_20px_50px_rgba(0,0,0,0.2)]'
                     }`}
                 >

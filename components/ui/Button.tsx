@@ -13,7 +13,7 @@ const variants = {
   primary: "bg-brand-gold text-brand-navy hover:bg-brand-sand",
   secondary: "bg-brand-bronze text-white hover:bg-navy",
   outline:
-    "border-2 border-brand-sand text-brand-ink hover:border-brand-gold hover:bg-brand-gold hover:text-white",
+    "border-2 border-brand-sand text-brand-ink hover:border-brand-gold hover:bg-brand-gold hover:text-brand-navy",
   ghost: "text-brand-ink hover:text-brand-bronze",
   destructive: "bg-red-600 text-white hover:bg-red-700",
   navy: "bg-brand-navy text-white hover:bg-brand-navy/90",

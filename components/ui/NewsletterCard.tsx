@@ -52,9 +52,6 @@ export default function NewsletterCard() {
 
   return (
     <div className="bg-brand-navy border-brand-navy relative mb-8 overflow-hidden rounded-sm border p-6">
-      {/* Gold top accent bar */}
-      <div className="bg-brand-gold mb-4 h-0.5 w-10" />
-
       <div className="mb-3 flex items-center gap-3">
         <div className="border-brand-gold/40 bg-brand-gold/10 flex size-9 shrink-0 items-center justify-center rounded-sm border">
           <Mail className="text-brand-gold size-4" />

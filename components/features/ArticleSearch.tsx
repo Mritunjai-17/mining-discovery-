@@ -116,7 +116,7 @@ export default function ArticleSearch({ onNavigate }: ArticleSearchProps) {
           placeholder="Search news..."
           aria-label="Search articles"
           autoComplete="off"
-          className="text-editorial-text placeholder:text-editorial-meta min-w-0 flex-1 bg-transparent text-base focus:outline-none sm:w-32 sm:flex-none sm:text-xs xl:w-40 xl:text-sm"
+          className="text-editorial-text placeholder:text-editorial-meta min-w-0 flex-1 bg-transparent text-base focus:outline-none sm:w-32 sm:flex-none sm:text-xs lg:w-24 xl:w-40 xl:text-sm"
         />
         {query && (
           <button

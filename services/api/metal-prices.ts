@@ -284,3 +284,276 @@ export async function getMetalPrices(): Promise<MetalPrice[]> {
     } satisfies MetalPrice;
   }).filter((m): m is MetalPrice => m !== null);
 }
+
+/* ────────────────────────────────────────────────────────────────────────────
+ * Historical series for the metal price chart
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+export interface MetalChartSeries {
+  symbol: string;
+  name: string;
+  unit: string;
+  /** USD price per date in `MetalChartData.dates`; null where the API had no value. */
+  prices: (number | null)[];
+  /** Latest available USD price, or null when the "latest" call failed. */
+  current: number | null;
+}
+
+export interface MetalChartData {
+  /** Ascending YYYY-MM-DD dates shared by every series. */
+  dates: string[];
+  metals: MetalChartSeries[];
+}
+
+interface MetalTimeframeResponse {
+  success?: boolean;
+  error?: { statusCode?: number; message?: string };
+  // Keyed by date, then by "USD<SYMBOL>" (USD price) and/or "<SYMBOL>" (units per USD).
+  rates?: Record<string, Record<string, number>>;
+}
+
+// Symbols shown in the chart, in display order.
+const CHART_SYMBOLS = ["XAU", "XAG", "XPT", "XPD"];
+
+// How many full calendar years of history to request before the rolling year.
+const CHART_HISTORY_YEARS = 5;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const THIRTY_DAYS_S = 30 * 24 * 60 * 60;
+
+// metalpriceapi.com's "timeframe" endpoint returns one rate set per day for a
+// date range of at most 365 days.
+async function fetchTimeframe(
+  start: string,
+  end: string,
+  apiKey: string,
+  revalidate: number
+): Promise<Record<string, Record<string, number>> | null> {
+  try {
+    const res = await fetch(
+      `${API_BASE}/timeframe?api_key=${apiKey}&start_date=${start}&end_date=${end}&base=USD&currencies=${CHART_SYMBOLS.join(",")}`,
+      { next: { revalidate } }
+    );
+
+    const json = (await res.json().catch(() => null)) as MetalTimeframeResponse | null;
+    if (!res.ok || !json?.success || !json.rates) {
+      // Say exactly why history is missing (the URL is never logged: it holds the key).
+      console.warn(
+        `[metal-prices] History ${start}..${end} unavailable: HTTP ${res.status}` +
+          (json?.error ? `, provider code ${json.error.statusCode}: ${json.error.message}` : "")
+      );
+      return null;
+    }
+
+    return json.rates;
+  } catch (error) {
+    console.warn(
+      `[metal-prices] History ${start}..${end} request failed: ${error instanceof Error ? error.name : "unknown error"}`
+    );
+    return null;
+  }
+}
+
+/** Whether a price API key is configured (never exposes the key itself). */
+export function hasMetalPriceApiKey(): boolean {
+  return Boolean(process.env.METAL_PRICE_API_KEY);
+}
+
+function usdPrice(rates: Record<string, number> | undefined, symbol: string): number | null {
+  if (!rates) return null;
+  const direct = rates[`USD${symbol}`];
+  if (direct > 0) return Math.round(direct * 100) / 100;
+  const inverse = rates[symbol];
+  if (inverse > 0) return Math.round((1 / inverse) * 100) / 100;
+  return null;
+}
+
+/**
+ * Daily history for the chart metals, straight from metalpriceapi.com.
+ *
+ * Request budget (free plan: 100/month): the rolling last-365-days window is
+ * refreshed once a day, and each earlier calendar year uses a fixed URL cached
+ * for 30 days, so history costs about one request a day plus a handful a month.
+ *
+ * Returns null when the plan does not serve history, so callers can fall back
+ * instead of showing invented data.
+ */
+async function getProviderChartData(apiKey: string): Promise<MetalChartData | null> {
+
+  const now = new Date();
+  const thisYear = now.getUTCFullYear();
+
+  const olderYears = Array.from({ length: CHART_HISTORY_YEARS }, (_, i) => thisYear - 1 - i);
+
+  const [latest, recent, ...older] = await Promise.all([
+    fetchRates("latest", apiKey),
+    fetchTimeframe(utcDateOffset(364), utcDateOffset(0), apiKey, 86400),
+    ...olderYears.map((year) => {
+      const start = Date.UTC(year, 0, 1);
+      // Keep within the 365-day limit in leap years.
+      const end = Math.min(Date.UTC(year, 11, 31), start + 364 * DAY_MS);
+      return fetchTimeframe(
+        new Date(start).toISOString().slice(0, 10),
+        new Date(end).toISOString().slice(0, 10),
+        apiKey,
+        THIRTY_DAYS_S
+      );
+    }),
+  ]);
+
+  // The rolling year is the minimum needed for a meaningful chart.
+  if (!recent) return null;
+
+  const byDate = new Map<string, Record<string, number>>();
+  for (const window of [...older, recent]) {
+    if (!window) continue;
+    for (const [date, rates] of Object.entries(window)) byDate.set(date, rates);
+  }
+
+  // Daily points for the last year; one point a week (Friday) before that, to
+  // keep the payload small on every page.
+  const dailyFrom = utcDateOffset(365);
+  const dates = [...byDate.keys()]
+    .sort()
+    .filter((date) => date >= dailyFrom || new Date(`${date}T00:00:00Z`).getUTCDay() === 5);
+
+  const metals = CHART_SYMBOLS.map((symbol): MetalChartSeries => {
+    const meta = METAL_META[symbol];
+    return {
+      symbol,
+      name: meta.name,
+      unit: meta.unit,
+      prices: dates.map((date) => usdPrice(byDate.get(date), symbol)),
+      current: usdPrice(latest ?? undefined, symbol),
+    };
+  }).filter((metal) => metal.prices.filter((p) => p !== null).length >= 2);
+
+  if (metals.length === 0) return null;
+
+  return { dates, metals };
+}
+
+/* ── Keyless source: open daily currency dataset ─────────────────────────── */
+
+// The open "currency-api" dataset (github.com/fawazahmed0/exchange-api, CC0)
+// publishes one snapshot per day that includes XAU, XAG, XPT and XPD against
+// USD. It needs no key and has no request limit; it is served from a CDN with
+// a second host as fallback. Its first snapshot is 2 March 2024.
+const OPEN_DATA_HOSTS = [
+  (date: string) =>
+    `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${date}/v1/currencies/usd.min.json`,
+  (date: string) => `https://${date}.currency-api.pages.dev/v1/currencies/usd.min.json`,
+];
+const OPEN_DATA_START = Date.UTC(2024, 2, 2);
+const OPEN_DATA_DAILY_DAYS = 183;
+const OPEN_DATA_CONCURRENCY = 16;
+const ONE_YEAR_S = 365 * 24 * 60 * 60;
+
+interface OpenDataResponse {
+  date?: string;
+  usd?: Record<string, number>;
+}
+
+// One day's snapshot, as { XAU: units per USD, … }, or null when not published.
+async function fetchOpenDataDay(date: string, daysAgo: number): Promise<Record<string, number> | null> {
+  // Past snapshots never change; the newest ones may not be published yet.
+  const revalidate = daysAgo > 2 ? ONE_YEAR_S : 3600;
+  for (const url of OPEN_DATA_HOSTS) {
+    try {
+      const res = await fetch(url(date), { next: { revalidate } });
+      if (!res.ok) continue;
+      const json = (await res.json()) as OpenDataResponse;
+      if (!json.usd || json.date !== date) continue;
+      const rates: Record<string, number> = {};
+      for (const symbol of CHART_SYMBOLS) {
+        const value = json.usd[symbol.toLowerCase()];
+        if (value > 0) rates[symbol] = value;
+      }
+      return rates;
+    } catch {
+      // try the next host
+    }
+  }
+  return null;
+}
+
+async function getOpenChartData(): Promise<MetalChartData | null> {
+  const today = Date.parse(`${utcDateOffset(0)}T00:00:00Z`);
+
+  // Daily for the last six months, weekly before that, back to the first snapshot.
+  const wanted: { date: string; daysAgo: number }[] = [];
+  for (let time = today, daysAgo = 0; time >= OPEN_DATA_START; time -= DAY_MS, daysAgo++) {
+    if (daysAgo <= OPEN_DATA_DAILY_DAYS || daysAgo % 7 === 0) {
+      wanted.push({ date: new Date(time).toISOString().slice(0, 10), daysAgo });
+    }
+  }
+  wanted.reverse();
+
+  const byDate = new Map<string, Record<string, number>>();
+  for (let i = 0; i < wanted.length; i += OPEN_DATA_CONCURRENCY) {
+    const batch = wanted.slice(i, i + OPEN_DATA_CONCURRENCY);
+    const results = await Promise.all(batch.map((d) => fetchOpenDataDay(d.date, d.daysAgo)));
+    results.forEach((rates, j) => {
+      if (rates) byDate.set(batch[j].date, rates);
+    });
+  }
+
+  const dates = [...byDate.keys()].sort();
+  if (dates.length < 2) {
+    console.warn("[metal-prices] The open price dataset returned no usable history.");
+    return null;
+  }
+
+  const metals = CHART_SYMBOLS.map((symbol): MetalChartSeries => {
+    const meta = METAL_META[symbol];
+    const prices = dates.map((date) => usdPrice(byDate.get(date), symbol));
+    return {
+      symbol,
+      name: meta.name,
+      unit: meta.unit,
+      prices,
+      current: prices.findLast((p) => p !== null) ?? null,
+    };
+  }).filter((metal) => metal.prices.filter((p) => p !== null).length >= 2);
+
+  if (metals.length === 0) return null;
+
+  return { dates, metals };
+}
+
+/**
+ * Genuine historical prices for the chart. Uses metalpriceapi.com when a key is
+ * configured and its plan serves history; otherwise the keyless open dataset.
+ * Returns null when neither has data, so callers never show invented prices.
+ */
+export function getMetalChartData(): Promise<MetalChartData | null> {
+  // The series changes once a day, so keep the assembled result in memory for
+  // an hour instead of re-reading every cached day on each page render.
+  const now = Date.now();
+  if (chartMemo && chartMemo.expires > now) return chartMemo.data;
+
+  const data = loadMetalChartData();
+  chartMemo = { data, expires: now + CHART_MEMO_MS };
+  // Do not hold on to a failure: retry on the next request.
+  data.then(
+    (result) => {
+      if (!result && chartMemo?.data === data) chartMemo = null;
+    },
+    () => {
+      if (chartMemo?.data === data) chartMemo = null;
+    }
+  );
+  return data;
+}
+
+const CHART_MEMO_MS = 60 * 60 * 1000;
+let chartMemo: { data: Promise<MetalChartData | null>; expires: number } | null = null;
+
+async function loadMetalChartData(): Promise<MetalChartData | null> {
+  const apiKey = process.env.METAL_PRICE_API_KEY;
+  if (apiKey) {
+    const fromProvider = await getProviderChartData(apiKey);
+    if (fromProvider) return fromProvider;
+  }
+  return getOpenChartData();
+}

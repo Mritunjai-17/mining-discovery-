@@ -19,7 +19,8 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const [articles, categoryData, ads, magazines, projects, reports] = await Promise.all([
-    getNewsArticles(20),
+    // 30 so the Latest News column has enough stories to fill its height
+    getNewsArticles(30),
     getAllCategoryData(5),
     getAdvertisements(25),
     getMagazines(3),
@@ -44,7 +45,7 @@ export default async function Home() {
             <p className="text-editorial-meta mb-2 text-[11px] font-medium tracking-wider uppercase">
               Advertisement
             </p>
-            <div className="mx-auto w-full max-w-5xl">
+            <div className="mx-auto max-w-5xl max-sm:-mx-[clamp(16px,3vw,40px)]">
               <AnimatedAdBanner
                 ads={horizontalAds}
                 imageClassName="object-contain"

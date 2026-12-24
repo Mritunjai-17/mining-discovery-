@@ -92,7 +92,7 @@ export default function ContactPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={social.label}
-                        className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-coral hover:text-white"
+                        className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-coral hover:text-navy"
                       >
                         {getSocialIcon(social.key, 16)}
                       </a>

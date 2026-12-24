@@ -3,13 +3,13 @@
 :root {
   --brand-ink: #382010;
   --brand-bronze: #8a6728;
-  --brand-gold: #a88848; /* ★ Golden – headline / accent colour */
+  --brand-gold: #b79347; /* ★ Golden – headline / accent colour */
   --brand-sand: #ccb285;
   --brand-cream: #efe2c4;
-  --brand-navy: #081121; /* ★ Royal Blue – Trending bar & primary dark bg */
+  --brand-navy: #1c1a19; /* ★ Charcoal – primary dark colour (token name kept for compatibility) */
   --brand-beige: #f2ede6;
   --brand-body: #4b5563; /* ★ Grey – body / paragraph text (updated for WCAG AA contrast) */
-  --brand-ticker-bg: #d3daf2; /* ★ Light Blue – Latest News ticker band */
+  --brand-ticker-bg: #f5f3ef; /* ★ Warm neutral – Latest News ticker band */
   --brand-meta: #4b5563; /* ★ Light Grey – date, time & metadata labels (updated for WCAG AA contrast) */
 
   /* Editorial Redesign Tokens */
@@ -33,10 +33,13 @@
   --white: #ffffff;
   --surface-muted: #f9f9f7;
   --teal-bg: #e8f1f1;
+
+  /* Display face for headings (Plus Jakarta Sans); body uses --font-sans (Manrope) */
+  --font-heading: var(--font-jakarta), var(--font-manrope), system-ui, -apple-system, sans-serif;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-navy: var(--navy);
@@ -79,6 +82,20 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Headings use the display face; body copy inherits Manrope from <body>.
+   Kept in the base layer so weight/tracking utilities still override. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+}
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
@@ -114,7 +131,7 @@ html {
   }
 }
 *:focus-visible {
-  outline: 2px solid var(--coral);
+  outline: 2px solid var(--brand-bronze); /* 3:1+ on both white and charcoal */
   outline-offset: 2px;
 }
 .scrollbar-hide {

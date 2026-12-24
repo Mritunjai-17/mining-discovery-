@@ -238,7 +238,7 @@ export default function MagazineFlipBook({
                   type="button"
                   onClick={goPrev}
                   disabled={isFirst}
-                  className="hover:border-coral hover:bg-coral flex size-11 items-center justify-center rounded-full border-2 border-gray-200 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                  className="hover:border-coral hover:bg-coral flex size-11 items-center justify-center rounded-full border-2 border-gray-200 transition-colors hover:text-navy disabled:cursor-not-allowed disabled:opacity-30"
                   aria-label="Previous spread"
                 >
                   <ChevronLeft className="size-5" />
@@ -252,7 +252,7 @@ export default function MagazineFlipBook({
                   type="button"
                   onClick={goNext}
                   disabled={isLast}
-                  className="hover:border-coral hover:bg-coral flex size-11 items-center justify-center rounded-full border-2 border-gray-200 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                  className="hover:border-coral hover:bg-coral flex size-11 items-center justify-center rounded-full border-2 border-gray-200 transition-colors hover:text-navy disabled:cursor-not-allowed disabled:opacity-30"
                   aria-label="Next spread"
                 >
                   <ChevronRight className="size-5" />

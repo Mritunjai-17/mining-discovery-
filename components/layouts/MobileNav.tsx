@@ -36,7 +36,7 @@ export default function MobileNav({ categories }: MobileNavProps) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="bg-brand-sand hover:bg-brand-gold flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-all hover:scale-105 active:scale-95 sm:hidden"
+        className="bg-brand-sand hover:bg-brand-gold text-brand-navy flex size-10 shrink-0 items-center justify-center rounded-full transition-all hover:scale-105 active:scale-95 sm:hidden"
         aria-label="Search"
       >
         <Search size={18} />
@@ -67,8 +67,8 @@ export default function MobileNav({ categories }: MobileNavProps) {
 
       {/* Drawer */}
       <div
-        className={`cubic-bezier(0.4, 0, 0.2, 1) fixed inset-y-0 right-0 z-50 flex w-[85vw] max-w-[320px] transform flex-col bg-white p-6 shadow-2xl transition-transform duration-400 sm:w-[320px] ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+        className={`cubic-bezier(0.4, 0, 0.2, 1) fixed inset-y-0 right-0 z-50 flex w-[85vw] max-w-[320px] transform flex-col bg-white p-6 transition-transform duration-400 sm:w-[320px] ${
+          isOpen ? "translate-x-0 shadow-2xl" : "translate-x-full"
         }`}
       >
         <div className="mb-6 flex items-center justify-between border-b border-gray-100 pb-4">

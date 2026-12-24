@@ -48,7 +48,7 @@ export default function Accordion({
                 {numbered && (
                   <span
                     className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors duration-300 ${
-                      isOpen ? "bg-brand-gold text-white" : "bg-gray-100 text-gray-600"
+                      isOpen ? "bg-brand-gold text-brand-navy" : "bg-gray-100 text-gray-600"
                     }`}
                   >
                     {idx + 1}

@@ -323,7 +323,7 @@ function SubmitNewsContent() {
             <SectionTitle title="Ready to make headlines?" className="mb-8 [&_h2]:text-white [&_span]:text-white" />
             <div className="relative z-10 max-w-4xl">
               <div className="flex flex-wrap items-center gap-6">
-                <Button asChild className="bg-brand-gold shadow-brand-gold/20 px-12 py-8 text-sm font-black tracking-widest text-white uppercase shadow-xl transition-all hover:scale-105">
+                <Button asChild className="bg-brand-gold shadow-brand-gold/20 px-12 py-8 text-sm font-black tracking-widest text-brand-navy uppercase shadow-xl transition-all hover:scale-105">
                   <Link href="/contact">Submit News Now</Link>
                 </Button>
                 <Button

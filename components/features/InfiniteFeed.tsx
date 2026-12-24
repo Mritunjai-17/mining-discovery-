@@ -38,7 +38,7 @@ function ArticleRow({ article, displayCategory, activeCategorySlug }: { article:
 
       <div className="flex min-w-0 flex-col justify-between">
         <div>
-          <span className="text-coral mb-2 inline-block text-[10px] font-black tracking-widest uppercase">
+          <span className="text-brand-bronze mb-2 inline-block text-[10px] font-black tracking-widest uppercase">
             {displayCategory || article.category}
           </span>
           <h3 className="text-navy group-hover:text-coral text-base leading-snug font-bold transition-colors">

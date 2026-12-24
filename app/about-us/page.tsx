@@ -80,7 +80,7 @@ export default function AboutUs() {
                     <h3 className="text-navy text-2xl font-black tracking-tighter uppercase">
                       {person.name}
                     </h3>
-                    <p className="text-brand-gold mt-2 text-[10px] font-black tracking-[0.3em] uppercase">
+                    <p className="text-brand-bronze mt-2 text-[10px] font-black tracking-[0.3em] uppercase">
                       {person.role}
                     </p>
                   </div>
@@ -89,7 +89,7 @@ export default function AboutUs() {
                   <h3 className="text-navy mb-2 hidden text-3xl font-black tracking-tighter uppercase sm:block">
                     {person.name}
                   </h3>
-                  <p className="text-brand-gold mb-6 hidden text-micro font-black tracking-[0.4em] uppercase sm:block">
+                  <p className="text-brand-bronze mb-6 hidden text-micro font-black tracking-[0.4em] uppercase sm:block">
                     {person.role}
                   </p>
                   <p className="text-sm leading-relaxed font-medium text-gray-600">{person.bio}</p>
@@ -118,7 +118,7 @@ export default function AboutUs() {
                   <h3 className="text-navy mb-2 text-3xl font-black tracking-tighter uppercase">
                     {advisor.name}
                   </h3>
-                  <p className="text-brand-gold mb-6 text-micro font-black tracking-[0.4em] uppercase">
+                  <p className="text-brand-bronze mb-6 text-micro font-black tracking-[0.4em] uppercase">
                     Advisor, Mining Discovery
                   </p>
                   <p className="text-sm leading-relaxed font-medium text-left text-gray-600">
@@ -134,7 +134,7 @@ export default function AboutUs() {
       {/* ── OUR PURPOSE ── */}
       <section className="bg-navy relative overflow-hidden py-24">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 h-full w-full bg-[radial-gradient(circle_at_50%_50%,#a88848_0%,#a8884800_70%)]" />
+          <div className="absolute top-0 left-0 h-full w-full bg-[radial-gradient(circle_at_50%_50%,#b79347_0%,#b7934700_70%)]" />
         </div>
         <Container className="relative z-10">
           <div className="mb-20">
@@ -275,7 +275,7 @@ export default function AboutUs() {
                 storytelling, and nurturing an engaged community that values truth over noise.
               </p>
               <div className="flex flex-wrap items-center gap-6">
-                <Button asChild className="bg-brand-gold shadow-brand-gold/20 px-12 py-8 text-sm font-black tracking-widest text-white uppercase shadow-xl transition-all hover:scale-105">
+                <Button asChild className="bg-brand-gold shadow-brand-gold/20 px-12 py-8 text-sm font-black tracking-widest text-brand-navy uppercase shadow-xl transition-all hover:scale-105">
                   <Link href="/services">Explore Services</Link>
                 </Button>
                 <Button

@@ -12,7 +12,7 @@ function GoldenTitle({ text }: { text: string }) {
   return (
     <>
       {firstPart}{" "}
-      <span className="text-brand-gold">{lastWord}</span>
+      <span className="text-brand-bronze">{lastWord}</span>
     </>
   );
 }
@@ -23,10 +23,6 @@ export default function SectionTitle({ title, className = "", as: Tag = "h2" }: 
       <Tag className="text-navy text-2xl font-bold">
         <GoldenTitle text={title} />
       </Tag>
-      <div className="mt-3 flex items-center">
-        <div className="size-2.5 shrink-0 rounded-full bg-brand-gold" />
-        <div className="h-px w-40 bg-linear-to-r from-navy to-[#08112100]" />
-      </div>
     </div>
   );
 }

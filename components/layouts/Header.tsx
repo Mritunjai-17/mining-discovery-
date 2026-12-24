@@ -13,16 +13,16 @@ export default async function Header() {
   return (
     <header className="border-editorial-border sticky top-0 z-50 h-[72px] w-full border-b bg-white">
       <div className="homepage-container flex h-full items-center justify-between gap-4 xl:gap-6">
-        <div className="flex h-full items-center gap-6 xl:gap-8">
+        <div className="flex h-full min-w-0 items-center gap-6 lg:gap-4 xl:gap-6 2xl:gap-8">
           <BrandLogo
-            className="w-32 shrink-0 sm:w-36 lg:w-40"
+            className="w-32 shrink-0 sm:w-36 lg:w-28 xl:w-36 2xl:w-40"
             imageClassName="max-h-12 object-contain"
             preload
           />
           <HeaderNav categories={categories} />
         </div>
 
-        <div className="flex items-center gap-3 xl:gap-4">
+        <div className="flex shrink-0 items-center gap-3 lg:gap-2 xl:gap-4">
           <div className="hidden sm:block">
             <ArticleSearch />
           </div>
@@ -44,11 +44,9 @@ export default async function Header() {
 
           <Link
             href={SUBMIT_NEWS_LINK.href}
-            aria-label={SUBMIT_NEWS_LINK.label}
-            className="bg-brand-navy hover:bg-brand-bronze hidden shrink-0 items-center rounded-sm px-3.5 py-2 text-xs font-semibold tracking-wide whitespace-nowrap text-white transition-colors lg:inline-flex"
+            className="bg-brand-navy hover:bg-brand-bronze hidden shrink-0 items-center rounded-sm px-3 py-2 text-xs font-semibold tracking-wide whitespace-nowrap text-white transition-colors lg:inline-flex xl:px-3.5"
           >
-            <span className="xl:hidden">Submit PR</span>
-            <span className="hidden xl:inline">{SUBMIT_NEWS_LINK.label}</span>
+            {SUBMIT_NEWS_LINK.label}
           </Link>
 
           <MobileNav categories={categories} />
