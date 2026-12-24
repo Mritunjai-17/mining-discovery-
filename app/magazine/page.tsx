@@ -101,7 +101,7 @@ function FeaturedBook({ magazine }: { magazine: Magazine }) {
 
       {/* ── Text info ── */}
       <div className="flex flex-col justify-center">
-        <span className="bg-coral inline-block self-start rounded px-3 py-1 text-xs font-extrabold tracking-widest text-white uppercase">
+        <span className="bg-coral inline-block self-start rounded px-3 py-1 text-xs font-extrabold tracking-widest text-navy uppercase">
           Latest Edition
         </span>
 
@@ -129,7 +129,7 @@ function FeaturedBook({ magazine }: { magazine: Magazine }) {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href={`/magazine/${magazine.documentId}`}
-            className="bg-navy hover:bg-coral inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider text-white uppercase transition-colors"
+            className="bg-navy hover:bg-brand-bronze inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider text-white uppercase transition-colors"
           >
             {ctaLabel}
             <ExternalLink className="size-4" />

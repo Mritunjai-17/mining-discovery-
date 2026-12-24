@@ -44,7 +44,6 @@ export default async function Header() {
 
           <Link
             href={SUBMIT_NEWS_LINK.href}
-            aria-label={SUBMIT_NEWS_LINK.label}
             className="bg-brand-navy hover:bg-brand-bronze hidden shrink-0 items-center rounded-sm px-3.5 py-2 text-xs font-semibold tracking-wide whitespace-nowrap text-white transition-colors lg:inline-flex"
           >
             <span className="xl:hidden">Submit PR</span>

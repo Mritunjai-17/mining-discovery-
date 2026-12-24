@@ -90,8 +90,8 @@ export function ArticleShareSubscribe({ variant = "desktop" }: ArticleShareSubsc
         href="/newsletter"
         className={
           isMobile
-            ? "flex min-h-11 flex-1 items-center justify-center rounded-sm bg-navy px-4 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-coral"
-            : "flex-1 rounded-sm bg-navy py-2 text-center text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-coral"
+            ? "flex min-h-11 flex-1 items-center justify-center rounded-sm bg-navy px-4 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-brand-bronze"
+            : "flex-1 rounded-sm bg-navy py-2 text-center text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-brand-bronze"
         }
       >
         Subscribe

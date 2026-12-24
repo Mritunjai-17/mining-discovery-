@@ -376,13 +376,15 @@ export default function WorldTopNews({
                   <p className="text-editorial-meta mb-2 text-[11px] font-medium tracking-wider uppercase">
                     Advertisement
                   </p>
-                  <AnimatedAdBanner
-                    ads={horizontalAds}
-                    imageClassName="object-contain"
-                    sizes="(max-width: 1280px) 100vw, 64rem"
-                    fitToImage
-                    fallbackAspectRatio="16 / 3"
-                  />
+                  <div className="mx-auto max-w-5xl">
+                    <AnimatedAdBanner
+                      ads={horizontalAds}
+                      imageClassName="object-contain"
+                      sizes="(max-width: 1280px) 100vw, 64rem"
+                      fitToImage
+                      fallbackAspectRatio="16 / 3"
+                    />
+                  </div>
                 </div>
               )}
 

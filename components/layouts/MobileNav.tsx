@@ -36,7 +36,7 @@ export default function MobileNav({ categories }: MobileNavProps) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="bg-brand-sand hover:bg-brand-gold flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-all hover:scale-105 active:scale-95 sm:hidden"
+        className="bg-brand-sand hover:bg-brand-gold text-brand-navy flex size-10 shrink-0 items-center justify-center rounded-full transition-all hover:scale-105 active:scale-95 sm:hidden"
         aria-label="Search"
       >
         <Search size={18} />

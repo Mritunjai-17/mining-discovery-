@@ -55,12 +55,14 @@ export default function AnimatedAdBanner({
   return (
     <div
       className={`relative w-full ${className}`}
-      style={{
-        aspectRatio: fitToImage ? imageAspectRatio : undefined,
-        paddingBottom: `${(visibleCount - 1) * 10}px`,
-      }}
+      style={{ paddingBottom: `${(visibleCount - 1) * 10}px` }}
     >
-      <div className="relative h-full">
+      {/* The ratio sits on the ad itself, not the padded wrapper, so the image
+          always fills the full width at its own proportions. */}
+      <div
+        className="relative h-full"
+        style={{ aspectRatio: fitToImage ? imageAspectRatio : undefined }}
+      >
         {ads.map((ad, index) => {
           const offset = (index - currentIndex + ads.length) % ads.length;
 
@@ -79,7 +81,7 @@ export default function AnimatedAdBanner({
             <div
               key={ad.id}
               className={cn("absolute inset-0 overflow-hidden rounded-lg shadow-md", {
-                "pointer-events-none": !isTop
+                "pointer-events-none": !isTop,
               })}
               style={{
                 zIndex,

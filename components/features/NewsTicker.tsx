@@ -27,11 +27,11 @@ export default function NewsTicker({ articles }: NewsTickerProps) {
               href={`/news/${article.slug}`}
               className="group flex shrink-0 items-center gap-3 px-6 py-2.5"
             >
-              <span className="text-coral">&#9654;</span>
-              <span className="text-brand-body group-hover:text-coral text-sm font-medium whitespace-nowrap transition-colors">
+              <span aria-hidden="true" className="text-brand-bronze">&#9654;</span>
+              <span className="text-brand-body group-hover:text-brand-bronze text-sm font-medium whitespace-nowrap transition-colors">
                 {article.title}
               </span>
-              <span className="text-brand-meta">|</span>
+              <span aria-hidden="true" className="text-brand-meta">|</span>
             </Link>
           ))}
         </div>

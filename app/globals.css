@@ -9,7 +9,7 @@
   --brand-navy: #1c1a19; /* ★ Charcoal – primary dark colour (token name kept for compatibility) */
   --brand-beige: #f2ede6;
   --brand-body: #4b5563; /* ★ Grey – body / paragraph text (updated for WCAG AA contrast) */
-  --brand-ticker-bg: #d3daf2; /* ★ Light Blue – Latest News ticker band */
+  --brand-ticker-bg: #f5f3ef; /* ★ Warm neutral – Latest News ticker band */
   --brand-meta: #4b5563; /* ★ Light Grey – date, time & metadata labels (updated for WCAG AA contrast) */
 
   /* Editorial Redesign Tokens */
@@ -131,7 +131,7 @@ html {
   }
 }
 *:focus-visible {
-  outline: 2px solid var(--coral);
+  outline: 2px solid var(--brand-bronze); /* 3:1+ on both white and charcoal */
   outline-offset: 2px;
 }
 .scrollbar-hide {
