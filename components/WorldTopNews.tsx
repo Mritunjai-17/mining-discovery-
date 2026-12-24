@@ -110,9 +110,15 @@ function SidebarCategoryItem({
 }
 
 function SectionHeading({ title, href }: { title: string; href?: string }) {
+  // Last word in the brand gold, matching the Editor's Picks heading.
+  const words = title.trim().split(/\s+/);
+  const lastWord = words.length > 1 ? words.pop() : undefined;
   return (
     <div className="border-editorial-border mb-5 flex items-baseline justify-between border-b pb-2.5">
-      <h2 className="text-brand-navy text-[22px] font-bold tracking-tight sm:text-2xl">{title}</h2>
+      <h2 className="text-brand-navy text-[22px] font-bold tracking-tight sm:text-2xl">
+        {words.join(" ")}
+        {lastWord && <span className="text-brand-bronze"> {lastWord}</span>}
+      </h2>
       {href && (
         <Link
           href={href}

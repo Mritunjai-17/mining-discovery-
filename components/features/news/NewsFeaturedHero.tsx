@@ -43,7 +43,7 @@ export default function NewsFeaturedHero({ articles, activeCategorySlug }: NewsF
       <div className="border-brand-navy mb-6 flex items-baseline justify-between border-b-2 pb-2.5">
         <div className="flex items-center gap-2.5">
           <span className="bg-brand-gold inline-block size-2 rounded-full" aria-hidden="true" />
-          <h2 className="text-brand-navy text-xs font-bold tracking-widest uppercase">
+          <h2 className="text-brand-bronze text-xs font-bold tracking-widest uppercase">
             Top Stories
           </h2>
         </div>
@@ -108,7 +108,7 @@ export default function NewsFeaturedHero({ articles, activeCategorySlug }: NewsF
               )}
             </div>
 
-            <h3 className="font-editorial text-brand-navy group-hover:text-brand-bronze mt-2.5 text-2xl leading-[1.18] font-semibold tracking-tight text-balance transition-colors sm:text-[1.625rem] lg:text-[1.875rem] xl:text-[2.125rem]">
+            <h3 className="font-editorial text-brand-bronze group-hover:text-brand-navy mt-2.5 text-2xl leading-[1.18] font-semibold tracking-tight text-balance transition-colors sm:text-[1.625rem] lg:text-[1.875rem] xl:text-[2.125rem]">
               <Link href={articleHref(lead.slug, activeCategorySlug)}>{leadTitle}</Link>
             </h3>
 

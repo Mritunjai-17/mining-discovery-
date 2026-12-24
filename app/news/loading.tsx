@@ -6,8 +6,7 @@ export default function NewsLoading() {
       {/* Masthead skeleton */}
       <div className="border-news-rule border-b py-10">
         <Container>
-          <div className="bg-news-surface-deep h-0.5 w-14 animate-pulse" />
-          <div className="bg-news-surface-deep mt-4 h-12 w-72 animate-pulse rounded-xs" />
+          <div className="bg-news-surface-deep h-12 w-72 animate-pulse rounded-xs" />
           <div className="bg-news-surface-deep mt-3 h-4 w-full max-w-lg animate-pulse rounded-xs" />
         </Container>
       </div>

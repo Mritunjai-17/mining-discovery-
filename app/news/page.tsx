@@ -73,8 +73,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
         <Container className="py-7 md:py-9">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-3">
-                <span className="bg-brand-gold inline-block h-0.5 w-8" aria-hidden="true" />
+              <div className="flex items-center">
                 <span className="text-brand-bronze text-xs font-bold tracking-widest uppercase sm:text-[13px]">
                   {activeCategory ? "Section Desk" : "Global Markets & Exploration"}
                 </span>

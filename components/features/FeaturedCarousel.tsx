@@ -82,7 +82,7 @@ export default function FeaturedCarousel({ slides, relatedPool = [] }: FeaturedC
         />
       </div>
 
-      <h2 className="text-editorial-text text-[26px] leading-[1.22] font-bold tracking-tight sm:text-[32px] xl:text-[34px]">
+      <h2 className="text-brand-bronze text-[26px] leading-[1.22] font-bold tracking-tight sm:text-[32px] xl:text-[34px]">
         <Link
           href={`/news/${active.slug}`}
           className="hover:text-brand-navy transition-colors hover:underline"

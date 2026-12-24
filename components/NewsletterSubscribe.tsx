@@ -66,12 +66,11 @@ export default function NewsletterSubscribe() {
       </div>
 
       <Container className="relative z-10">
-        {/* Icon + gold divider */}
+        {/* Icon */}
         <div className="mb-6 flex flex-col items-center gap-3">
           <div className="border-brand-gold/30 bg-brand-gold/10 flex size-12 items-center justify-center rounded-full border">
             <Mail className="text-brand-gold size-5" />
           </div>
-          <div className="bg-brand-gold h-px w-16" />
         </div>
 
         <p className="text-brand-gold mb-2 text-center text-xs font-bold tracking-[0.3em] uppercase">

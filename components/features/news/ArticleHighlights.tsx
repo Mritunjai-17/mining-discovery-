@@ -15,12 +15,9 @@ export default function ArticleHighlights({ data }: ArticleHighlightsProps) {
       aria-label={data.heading}
       className="bg-news-surface border-brand-gold border-l-2 px-5 py-5 sm:px-7 sm:py-6"
     >
-      <div className="flex items-center gap-3">
-        <h2 className="font-editorial text-brand-navy text-xl leading-none font-semibold tracking-tight sm:text-[1.375rem]">
-          {data.heading}
-        </h2>
-        <span className="bg-news-rule-strong h-px flex-1" aria-hidden="true" />
-      </div>
+      <h2 className="font-editorial text-brand-bronze text-xl leading-none font-semibold tracking-tight sm:text-[1.375rem]">
+        {data.heading}
+      </h2>
 
       {data.mode === "highlights" ? (
         <ul className="mt-5 max-w-[75ch] space-y-3">

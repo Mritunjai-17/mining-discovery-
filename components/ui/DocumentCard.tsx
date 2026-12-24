@@ -212,7 +212,6 @@ export default function DocumentCard({
                   {subtitle && (
                     <p className="text-coral mt-1 text-sm font-semibold">{subtitle}</p>
                   )}
-                  <div className="bg-brand-gold mt-4 h-0.5 w-10 rounded-full" />
                 </div>
 
                 {description ? (

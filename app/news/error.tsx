@@ -14,7 +14,6 @@ export default function NewsError({
     <main className="bg-news-paper flex min-h-[60vh] items-center py-20">
       <Container>
         <div className="bg-news-surface border-news-rule mx-auto max-w-xl rounded-xs border px-8 py-12 text-center">
-          <div className="bg-brand-gold mx-auto mb-5 h-0.5 w-12" aria-hidden="true" />
           <h1 className="font-editorial text-brand-navy text-3xl font-semibold">
             Unable to load news right now
           </h1>

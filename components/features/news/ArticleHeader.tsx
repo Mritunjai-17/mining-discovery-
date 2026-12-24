@@ -36,8 +36,7 @@ export default function ArticleHeader({
   return (
     <header className="animate-editorial-rise">
       {category && (
-        <div className="flex items-center gap-3">
-          <span className="bg-brand-gold inline-block h-0.5 w-8" aria-hidden="true" />
+        <div className="flex items-center">
           <Link
             href={`/news?category=${categorySlug}`}
             className="text-brand-bronze hover:text-brand-navy text-xs font-bold tracking-widest uppercase transition-colors sm:text-[13px]"

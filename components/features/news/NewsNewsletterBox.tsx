@@ -64,8 +64,6 @@ export default function NewsNewsletterBox() {
       aria-label="Newsletter subscription"
       className="bg-brand-navy relative overflow-hidden rounded-xs p-6"
     >
-      <div className="bg-brand-gold absolute inset-x-0 top-0 h-0.5" aria-hidden="true" />
-
       <div className="flex items-start gap-3">
         <div className="border-brand-gold/40 bg-brand-gold/10 mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xs border">
           <Mail className="text-brand-gold size-4" />

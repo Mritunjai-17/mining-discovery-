@@ -286,7 +286,6 @@ export default function NewsEditorialFeed({
 
     return (
       <div className="bg-news-surface border-news-rule rounded-xs border px-6 py-14 text-center">
-        <div className="bg-brand-gold mx-auto mb-4 h-0.5 w-10" aria-hidden="true" />
         <h3 className="font-editorial text-brand-navy text-2xl font-semibold">
           No stories available
         </h3>
@@ -394,7 +393,7 @@ export default function NewsEditorialFeed({
         <div className="border-brand-navy mb-6 flex items-baseline justify-between border-b-2 pb-2.5">
           <div className="flex items-center gap-2.5">
             <span className="bg-brand-gold inline-block size-2 rounded-full" aria-hidden="true" />
-            <h2 className="text-brand-navy text-xs font-bold tracking-widest uppercase">
+            <h2 className="text-brand-bronze text-xs font-bold tracking-widest uppercase">
               {totalLabel}
             </h2>
           </div>

@@ -25,8 +25,7 @@ export default function Footer() {
           {/* Content */}
           <div className="lg:col-span-2">
             <div className="mb-6">
-              <div className="bg-coral mb-2 h-1 w-8" />
-              <h3 className="text-navy text-xl font-extrabold capitalize">Content</h3>
+              <h3 className="text-brand-bronze text-xl font-extrabold capitalize">Content</h3>
             </div>
             <ul className="space-y-3">
               {contentLinks.map((link) => (
@@ -45,8 +44,7 @@ export default function Footer() {
           {/* Profiles */}
           <div className="lg:col-span-2">
             <div className="mb-6">
-              <div className="bg-coral mb-2 h-1 w-8" />
-              <h3 className="text-navy text-xl font-extrabold capitalize">Profiles</h3>
+              <h3 className="text-brand-bronze text-xl font-extrabold capitalize">Profiles</h3>
             </div>
             <ul className="space-y-3">
               {profileLinks.map((link) => (
@@ -65,8 +63,7 @@ export default function Footer() {
           {/* Company */}
           <div id="contact" className="lg:col-span-2">
             <div className="mb-6">
-              <div className="bg-coral mb-2 h-1 w-8" />
-              <h3 className="text-navy text-xl font-extrabold capitalize">Company</h3>
+              <h3 className="text-brand-bronze text-xl font-extrabold capitalize">Company</h3>
             </div>
             <ul className="space-y-3">
               {companyLinks.map((link) => (
@@ -85,8 +82,7 @@ export default function Footer() {
           {/* Social */}
           <div className="lg:col-span-2">
             <div className="mb-6">
-              <div className="bg-coral mb-2 h-1 w-8" />
-              <h3 className="text-navy text-xl font-extrabold capitalize">Follow Us</h3>
+              <h3 className="text-brand-bronze text-xl font-extrabold capitalize">Follow Us</h3>
             </div>
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               {SOCIAL_LINKS.map((link) => (

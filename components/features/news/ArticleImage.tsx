@@ -36,7 +36,6 @@ export default function ArticleImage({
         aria-label={alt}
         className="bg-brand-navy relative flex h-full w-full flex-col items-center justify-center overflow-hidden p-4 text-center"
       >
-        <div className="bg-brand-gold absolute inset-x-0 top-0 h-0.5" aria-hidden="true" />
         <div className="border-brand-gold/40 flex size-11 items-center justify-center rounded-sm border bg-white/5">
           <span className="font-editorial text-brand-gold text-base font-semibold tracking-wider">
             MD
