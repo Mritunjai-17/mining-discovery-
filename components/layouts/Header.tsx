@@ -22,7 +22,7 @@ export default async function Header() {
           <HeaderNav categories={categories} />
         </div>
 
-        <div className="flex shrink-0 items-center gap-3 xl:gap-4">
+        <div className="flex shrink-0 items-center gap-3 lg:gap-2 xl:gap-4">
           <div className="hidden sm:block">
             <ArticleSearch />
           </div>
@@ -44,10 +44,9 @@ export default async function Header() {
 
           <Link
             href={SUBMIT_NEWS_LINK.href}
-            className="bg-brand-navy hover:bg-brand-bronze hidden shrink-0 items-center rounded-sm px-3.5 py-2 text-xs font-semibold tracking-wide whitespace-nowrap text-white transition-colors lg:inline-flex"
+            className="bg-brand-navy hover:bg-brand-bronze hidden shrink-0 items-center rounded-sm px-3 py-2 text-xs font-semibold tracking-wide whitespace-nowrap text-white transition-colors lg:inline-flex xl:px-3.5"
           >
-            <span className="xl:hidden">Submit PR</span>
-            <span className="hidden xl:inline">{SUBMIT_NEWS_LINK.label}</span>
+            {SUBMIT_NEWS_LINK.label}
           </Link>
 
           <MobileNav categories={categories} />

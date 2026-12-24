@@ -33,7 +33,7 @@ export default function HeaderNav({ categories }: HeaderNavProps) {
   return (
     <nav
       aria-label="Primary navigation"
-      className="hidden h-full items-center gap-1 lg:flex 2xl:gap-2"
+      className="hidden h-full items-center lg:flex xl:gap-1 2xl:gap-2"
     >
       {NAVIGATION_LINKS.map((link) => {
         const active = isRouteActive(pathname, link.href);
