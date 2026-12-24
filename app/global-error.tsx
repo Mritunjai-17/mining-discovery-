@@ -19,7 +19,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
           padding: "1.5rem",
         }}
       >
-        <h1 style={{ fontSize: "1.5rem", fontWeight: 700, color: "#081121" }}>
+        <h1 style={{ fontSize: "1.5rem", fontWeight: 700, color: "#1c1a19" }}>
           Something went wrong
         </h1>
         <p style={{ fontSize: "0.875rem", color: "#4b5563" }}>
@@ -29,7 +29,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
           type="button"
           onClick={reset}
           style={{
-            border: "1px solid #081121",
+            border: "1px solid #1c1a19",
             padding: "0.5rem 1rem",
             fontSize: "0.75rem",
             fontWeight: 700,
@@ -37,7 +37,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
             letterSpacing: "0.05em",
             cursor: "pointer",
             background: "none",
-            color: "#081121",
+            color: "#1c1a19",
           }}
         >
           Try again

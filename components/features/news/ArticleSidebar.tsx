@@ -28,7 +28,7 @@ export default function ArticleSidebar({
                 <li key={story.id} className="group flex items-start gap-4 py-4 last:pb-0">
                   <span
                     aria-hidden="true"
-                    className="font-editorial text-brand-gold w-7 shrink-0 text-2xl leading-none font-medium tabular-nums"
+                    className="font-editorial text-brand-bronze w-7 shrink-0 text-2xl leading-none font-medium tabular-nums"
                   >
                     {String(idx + 1).padStart(2, "0")}
                   </span>

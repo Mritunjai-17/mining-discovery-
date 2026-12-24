@@ -113,7 +113,7 @@ function CheckoutForm({ planName, amount, order, isRazorpayReady }: CheckoutForm
         },
       },
       theme: {
-        color: "#a88848",
+        color: "#b79347",
       },
     });
 

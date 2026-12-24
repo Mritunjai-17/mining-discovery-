@@ -35,7 +35,7 @@ export default function ArticleHighlights({ data }: ArticleHighlightsProps) {
           ))}
         </ul>
       ) : (
-        <p className="font-editorial text-news-ink mt-4 max-w-[75ch] text-[1.0625rem] leading-relaxed sm:text-lg sm:leading-[1.65]">
+        <p className="text-news-ink mt-4 max-w-[75ch] text-[1.0625rem] leading-relaxed sm:text-lg sm:leading-[1.65]">
           {data.text}
         </p>
       )}

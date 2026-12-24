@@ -102,8 +102,8 @@ export default function NewsletterPopup() {
             sizes="(max-width: 1024px) 100vw, 40vw"
           />
           {/* Edge Blending - Smoothly merges the center line and bottom into the navy background */}
-          <div className="absolute inset-y-0 right-0 w-32 bg-linear-to-r from-[#08112100] to-navy" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-navy/80 via-navy/20 to-[#08112100]" />
+          <div className="absolute inset-y-0 right-0 w-32 bg-linear-to-r from-[#1c1a1900] to-navy" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-navy/80 via-navy/20 to-[#1c1a1900]" />
           <div className="absolute bottom-12 left-12 right-12">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-gold/20 px-3 py-1 backdrop-blur-md">
               <Bell className="text-brand-gold size-3" />

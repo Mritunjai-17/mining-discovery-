@@ -126,7 +126,7 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="mt-6 flex items-center justify-center gap-2 text-sm font-bold text-brand-gold hover:text-brand-gold/80 transition-colors w-full"
+            className="mt-6 flex items-center justify-center gap-2 text-sm font-bold text-brand-bronze hover:text-brand-bronze/80 transition-colors w-full"
           >
             {isExpanded ? (
               <>

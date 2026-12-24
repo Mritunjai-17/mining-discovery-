@@ -12,7 +12,7 @@ function GoldenTitle({ text }: { text: string }) {
   return (
     <>
       {firstPart}{" "}
-      <span className="text-brand-gold">{lastWord}</span>
+      <span className="text-brand-bronze">{lastWord}</span>
     </>
   );
 }

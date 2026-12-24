@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layouts/Header";
 import Footer from "@/components/layouts/Footer";
@@ -15,20 +15,27 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
-const inter = Inter({
-  variable: "--font-inter",
+// Both are variable fonts, so one file per face covers every weight in use.
+// next/font self-hosts them and size-adjusts the fallback to limit layout shift.
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
   display: "swap",
 });
 
 // viewport-fit=cover makes env(safe-area-inset-*) resolve on iOS (notch /
-// home indicator); themeColor tints Safari's toolbar to match the navy header.
+// home indicator); themeColor tints Safari's toolbar to match the brand dark colour.
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#081121",
+  themeColor: "#1c1a19",
 };
 
 export const metadata: Metadata = {
@@ -81,7 +88,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} h-full antialiased`}
+      className={`${manrope.variable} ${jakarta.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

@@ -19,7 +19,8 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const [articles, categoryData, ads, magazines, projects, reports] = await Promise.all([
-    getNewsArticles(20),
+    // 30 so the Latest News column has enough stories to fill its height
+    getNewsArticles(30),
     getAllCategoryData(5),
     getAdvertisements(25),
     getMagazines(3),

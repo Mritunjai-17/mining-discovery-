@@ -9,10 +9,10 @@
   --news-ink: #0f172a;
   --news-ink-muted: #3f4754;
   --news-meta: #5c6472;
-  --news-gold: #a88848;
+  --news-gold: #b79347;
   --news-gold-soft: #ccb285;
   --news-bronze: #7a5920;
-  --news-navy: #081121;
+  --news-navy: #1c1a19;
   --news-navy-soft: #101e36;
 
   background-color: var(--news-paper);
@@ -20,7 +20,7 @@
 }
 
 .news-editorial-scope .font-editorial {
-  font-family: var(--font-editorial-serif), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
 }
 
 .news-editorial-scope .editorial-rule {
@@ -286,7 +286,7 @@
 
 /* Bold-only paragraphs that act as section headings in press releases */
 .news-editorial-scope .editorial-prose p.editorial-subhead {
-  font-family: var(--font-editorial-serif), Georgia, "Times New Roman", serif !important;
+  font-family: var(--font-heading) !important;
   font-size: clamp(1.25rem, 0.6vw + 1.1rem, 1.4375rem) !important;
   line-height: 1.25 !important;
   letter-spacing: -0.012em !important;
@@ -309,7 +309,7 @@
 
 /* Override overly harsh CKEditor inline dark colors when needed while keeping intentional accents */
 .news-editorial-scope .editorial-prose h2 {
-  font-family: var(--font-editorial-serif), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.375rem, 0.8vw + 1.15rem, 1.625rem);
   line-height: 1.2;
   font-weight: 600;
@@ -323,7 +323,7 @@
 }
 
 .news-editorial-scope .editorial-prose h3 {
-  font-family: var(--font-editorial-serif), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.1875rem, 0.5vw + 1.05rem, 1.3125rem);
   line-height: 1.3;
   font-weight: 600;
@@ -359,7 +359,7 @@
 .news-editorial-scope .editorial-prose a {
   color: var(--news-bronze);
   text-decoration: underline;
-  text-decoration-color: rgba(168, 136, 72, 0.45);
+  text-decoration-color: rgba(183, 147, 71, 0.45);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
   transition:
@@ -398,7 +398,7 @@
 }
 
 .news-editorial-scope .editorial-prose blockquote {
-  font-family: var(--font-editorial-serif), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: 1.25rem;
   line-height: 1.55;
   font-style: italic;
@@ -565,7 +565,7 @@
 
 /* Section titles authored as <h1> inside the body (the page already has its own h1) */
 .news-editorial-scope .editorial-prose h1 {
-  font-family: var(--font-editorial-serif), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.375rem, 0.8vw + 1.15rem, 1.625rem);
   line-height: 1.2;
   font-weight: 600;
@@ -576,7 +576,7 @@
 }
 
 .news-editorial-scope .editorial-prose h1[style] {
-  font-family: var(--font-editorial-serif), Georgia, "Times New Roman", serif !important;
+  font-family: var(--font-heading) !important;
   font-size: clamp(1.375rem, 0.8vw + 1.15rem, 1.625rem) !important;
   line-height: 1.2 !important;
 }

@@ -72,7 +72,7 @@ export default function NewsEditorialSidebar({
                 >
                   <span
                     aria-hidden="true"
-                    className="font-editorial text-brand-gold w-7 shrink-0 text-2xl leading-none font-semibold tabular-nums"
+                    className="font-editorial text-brand-bronze w-7 shrink-0 text-2xl leading-none font-semibold tabular-nums"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>

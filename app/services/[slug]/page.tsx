@@ -122,7 +122,7 @@ export default async function ServiceDetailPage({
       {/* ── OUR PROCESS ── */}
       <section className="bg-navy relative overflow-hidden py-24">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 h-full w-full bg-[radial-gradient(circle_at_50%_50%,#a88848_0%,#a8884800_70%)]" />
+          <div className="absolute top-0 left-0 h-full w-full bg-[radial-gradient(circle_at_50%_50%,#b79347_0%,#b7934700_70%)]" />
         </div>
         <Container className="relative z-10">
           <SectionTitle title="Our Process" className="[&_h2]:text-white [&_span]:text-white" />

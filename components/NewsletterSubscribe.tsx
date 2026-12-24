@@ -62,7 +62,7 @@ export default function NewsletterSubscribe() {
         {/* Radial gradient, not filter:blur(100px) — a 100px blur made WebKit
             allocate a ~1300px offscreen surface on every page (root layout).
             Alpha hex stops, not `transparent`, to avoid Safari's grey fade. */}
-        <div className="absolute top-0 left-1/2 aspect-square w-[200%] max-w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#a888481f_0%,#a8884800_70%)]" />
+        <div className="absolute top-0 left-1/2 aspect-square w-[200%] max-w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#b793471f_0%,#b7934700_70%)]" />
       </div>
 
       <Container className="relative z-10">

@@ -140,15 +140,26 @@ export default function NewsSection({
     return null;
   }
 
+  const horizontalAds = ads.filter((ad) => !ad.verticalBanner);
+  const verticalAds = ads.filter((ad) => ad.verticalBanner);
+
+  // The right column carries a tall vertical ad when one is booked. Give the
+  // centre column more supporting stories in that case so the two columns end
+  // at a similar height instead of leaving empty space beside the ad.
+  const supportingCount = verticalAds.length > 0 ? 4 : 2;
+  const latestStart = 3 + supportingCount;
+  const rightStart = latestStart + 6;
+  const rightEnd = rightStart + 5;
+
   // Partition articles cleanly without artificial duplication
   const featuredSlides = articles.slice(0, 3);
-  const supportingStories = articles.slice(3, 5);
-  const baseLatest = articles.slice(5, 11);
-  const rightStories = articles.slice(11, 16);
+  const supportingStories = articles.slice(3, latestStart);
+  const baseLatest = articles.slice(latestStart, rightStart);
+  const rightStories = articles.slice(rightStart, rightEnd);
 
   // Additional unique latest items for "Show more latest" expansion
-  const usedIds = new Set(articles.slice(0, 16).map((a) => a.documentId));
-  const extraLatest = articles.slice(16).filter((a) => !usedIds.has(a.documentId));
+  const usedIds = new Set(articles.slice(0, rightEnd).map((a) => a.documentId));
+  const extraLatest = articles.slice(rightEnd).filter((a) => !usedIds.has(a.documentId));
   const latestNews = [...baseLatest, ...extraLatest];
 
   const rightFeatured = rightStories.slice(0, 2);
@@ -156,9 +167,6 @@ export default function NewsSection({
 
   // Pool of category articles for authentic related story bullet links in the hero
   const relatedPool = categoryData.flatMap((cat) => cat.articles);
-
-  const horizontalAds = ads.filter((ad) => !ad.verticalBanner);
-  const verticalAds = ads.filter((ad) => ad.verticalBanner);
 
   return (
     <section id="top-stories" className="w-full bg-white py-6 sm:py-8">
@@ -182,16 +190,16 @@ export default function NewsSection({
           {latestNews.length > 0 && (
             <aside
               aria-label="Latest News"
-              className="border-editorial-border border-t pt-6 md:col-span-2 md:row-start-2 xl:col-span-1 xl:col-start-1 xl:row-start-1 xl:border-t-0 xl:pt-0"
+              className="border-editorial-border border-t pt-6 md:col-span-2 md:row-start-2 xl:relative xl:col-span-1 xl:col-start-1 xl:row-start-1 xl:min-h-[32rem] xl:self-stretch xl:border-t-0 xl:pt-0"
             >
-              <LatestNewsFeed articles={latestNews} initialCount={6} />
+              <LatestNewsFeed articles={latestNews} initialCount={6} fillColumn />
             </aside>
           )}
 
           {/* 3. Right Column — Secondary News & Trending Stories (32fr desktop, right col tablet, third mobile) */}
           <aside
             aria-label="Trending and Market Stories"
-            className="border-editorial-border border-t pt-6 md:col-start-2 md:row-start-1 md:border-t-0 md:pt-0 xl:col-start-3 xl:row-start-1"
+            className="border-editorial-border border-t pt-6 md:col-start-2 md:row-start-1 md:self-stretch md:border-t-0 md:pt-0 xl:col-start-3 xl:row-start-1"
           >
             {rightFeatured.length > 0 && (
               <div className="space-y-6">
@@ -209,8 +217,9 @@ export default function NewsSection({
               </div>
             )}
 
+            {/* Sticky so any height left in this column is spent keeping the ad in view */}
             {verticalAds.length > 0 && (
-              <div className="border-editorial-border mt-6 border-t pt-5">
+              <div className="border-editorial-border mt-6 border-t pt-5 md:sticky md:top-[88px]">
                 <p className="text-editorial-meta mb-2 text-[11px] font-medium tracking-wider uppercase">
                   Advertisement
                 </p>

@@ -293,7 +293,7 @@ function GroupedShelf({
           {/* Shelf Container */}
           <div className="rounded-t-sm border border-brand-gold/30 bg-[#fbf8f2] px-6 pt-8 pb-4 sm:px-10">
             {/* Group Label */}
-            <h3 className="mb-8 text-sm font-extrabold tracking-[0.2em] text-brand-gold uppercase">
+            <h3 className="mb-8 text-sm font-extrabold tracking-[0.2em] text-brand-bronze uppercase">
               {group.label}
             </h3>
 

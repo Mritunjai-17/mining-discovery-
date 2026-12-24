@@ -51,7 +51,7 @@ export default function ArticleHeader({
       </h1>
 
       {standfirst && (
-        <p className="font-editorial text-news-muted mt-4 max-w-3xl text-[1.0625rem] leading-relaxed sm:text-lg xl:text-[1.1875rem]">
+        <p className="text-news-muted mt-4 max-w-3xl text-[1.0625rem] leading-relaxed sm:text-lg xl:text-[1.1875rem]">
           {standfirst}
         </p>
       )}
