@@ -307,6 +307,7 @@ export interface MetalChartData {
 
 interface MetalTimeframeResponse {
   success?: boolean;
+  error?: { statusCode?: number; message?: string };
   // Keyed by date, then by "USD<SYMBOL>" (USD price) and/or "<SYMBOL>" (units per USD).
   rates?: Record<string, Record<string, number>>;
 }
@@ -333,15 +334,29 @@ async function fetchTimeframe(
       `${API_BASE}/timeframe?api_key=${apiKey}&start_date=${start}&end_date=${end}&base=USD&currencies=${CHART_SYMBOLS.join(",")}`,
       { next: { revalidate } }
     );
-    if (!res.ok) return null;
 
-    const json: MetalTimeframeResponse = await res.json();
-    if (!json.success || !json.rates) return null;
+    const json = (await res.json().catch(() => null)) as MetalTimeframeResponse | null;
+    if (!res.ok || !json?.success || !json.rates) {
+      // Say exactly why history is missing (the URL is never logged: it holds the key).
+      console.warn(
+        `[metal-prices] History ${start}..${end} unavailable: HTTP ${res.status}` +
+          (json?.error ? `, provider code ${json.error.statusCode}: ${json.error.message}` : "")
+      );
+      return null;
+    }
 
     return json.rates;
-  } catch {
+  } catch (error) {
+    console.warn(
+      `[metal-prices] History ${start}..${end} request failed: ${error instanceof Error ? error.name : "unknown error"}`
+    );
     return null;
   }
+}
+
+/** Whether a price API key is configured (never exposes the key itself). */
+export function hasMetalPriceApiKey(): boolean {
+  return Boolean(process.env.METAL_PRICE_API_KEY);
 }
 
 function usdPrice(rates: Record<string, number> | undefined, symbol: string): number | null {
