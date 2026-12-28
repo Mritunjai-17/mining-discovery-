@@ -201,19 +201,14 @@ function formatPrice(price: number): string {
 
 // Returns YYYY-MM-DD for `daysAgo` days before now, in UTC.
 function utcDateOffset(daysAgo: number): string {
-  return new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000)
-    .toISOString()
-    .slice(0, 10);
+  return new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
 // Fetches USD-denominated rates for the free precious metals from a given
 // metalpriceapi.com path ("latest" or a "YYYY-MM-DD" historical date).
 // Cached for 24h so the two daily calls (latest + yesterday) stay well within
 // the free plan's 100 requests/month limit.
-async function fetchRates(
-  path: string,
-  apiKey: string
-): Promise<Record<string, number> | null> {
+async function fetchRates(path: string, apiKey: string): Promise<Record<string, number> | null> {
   try {
     const res = await fetch(
       `${API_BASE}/${path}?api_key=${apiKey}&base=USD&currencies=${FREE_SYMBOL_QUERY}`,
@@ -267,20 +262,10 @@ export async function getMetalPrices(): Promise<MetalPrice[]> {
       textColor: meta.textColor,
       live: true,
       group: meta.group,
-      change:
-        rawChange !== null
-          ? (rawChange >= 0 ? "+" : "") + formatPrice(rawChange)
-          : null,
-      changePercent:
-        pct !== null ? (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%" : null,
+      change: rawChange !== null ? (rawChange >= 0 ? "+" : "") + formatPrice(rawChange) : null,
+      changePercent: pct !== null ? (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%" : null,
       direction:
-        rawChange === null
-          ? "neutral"
-          : rawChange > 0
-            ? "up"
-            : rawChange < 0
-              ? "down"
-              : "neutral",
+        rawChange === null ? "neutral" : rawChange > 0 ? "up" : rawChange < 0 ? "down" : "neutral",
     } satisfies MetalPrice;
   }).filter((m): m is MetalPrice => m !== null);
 }
@@ -303,6 +288,8 @@ export interface MetalChartData {
   /** Ascending YYYY-MM-DD dates shared by every series. */
   dates: string[];
   metals: MetalChartSeries[];
+  /** Human-readable market data provider label for attribution. */
+  sourceLabel?: string;
 }
 
 interface MetalTimeframeResponse {
@@ -379,7 +366,6 @@ function usdPrice(rates: Record<string, number> | undefined, symbol: string): nu
  * instead of showing invented data.
  */
 async function getProviderChartData(apiKey: string): Promise<MetalChartData | null> {
-
   const now = new Date();
   const thisYear = now.getUTCFullYear();
 
@@ -430,7 +416,7 @@ async function getProviderChartData(apiKey: string): Promise<MetalChartData | nu
 
   if (metals.length === 0) return null;
 
-  return { dates, metals };
+  return { dates, metals, sourceLabel: "MetalpriceAPI" };
 }
 
 /* ── Keyless source: open daily currency dataset ─────────────────────────── */
@@ -455,7 +441,10 @@ interface OpenDataResponse {
 }
 
 // One day's snapshot, as { XAU: units per USD, … }, or null when not published.
-async function fetchOpenDataDay(date: string, daysAgo: number): Promise<Record<string, number> | null> {
+async function fetchOpenDataDay(
+  date: string,
+  daysAgo: number
+): Promise<Record<string, number> | null> {
   // Past snapshots never change; the newest ones may not be published yet.
   const revalidate = daysAgo > 2 ? ONE_YEAR_S : 3600;
   for (const url of OPEN_DATA_HOSTS) {
@@ -518,7 +507,7 @@ async function getOpenChartData(): Promise<MetalChartData | null> {
 
   if (metals.length === 0) return null;
 
-  return { dates, metals };
+  return { dates, metals, sourceLabel: "Open Currency Dataset (CC0)" };
 }
 
 /**

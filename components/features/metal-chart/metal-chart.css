@@ -1,0 +1,149 @@
+/* Scoped design system for the Precious Metals Market chart section */
+
+.metal-chart-scope {
+  --mc-gold: #b39850;
+  --mc-gold-dark: #7a6328;
+  --mc-gold-tint: #f9f7f0;
+  --mc-gold-border: #d9cca4;
+  --mc-black: #191919;
+  --mc-bg: #ffffff;
+  --mc-surface: #f7f7f5;
+  --mc-border: #e5e5e5;
+  --mc-muted: #595959;
+  --mc-positive: #16803c;
+  --mc-positive-bg: #eef7f1;
+  --mc-negative: #c62828;
+  --mc-negative-bg: #fdf1f1;
+  --mc-compare-1: #191919;
+  --mc-compare-2: #52606d;
+  --mc-compare-3: #8c6d2c;
+
+  background-color: var(--mc-bg);
+  color: var(--mc-black);
+  border-color: var(--mc-border);
+}
+
+.metal-chart-scope .mc-surface {
+  background-color: var(--mc-surface);
+  border-color: var(--mc-border);
+}
+
+.metal-chart-scope .mc-border {
+  border-color: var(--mc-border);
+}
+
+.metal-chart-scope .mc-card {
+  background-color: var(--mc-bg);
+  border-color: var(--mc-border);
+}
+
+.metal-chart-scope .mc-card:hover {
+  background-color: var(--mc-surface);
+  border-color: var(--mc-gold-border);
+}
+
+.metal-chart-scope .mc-card-selected {
+  background-color: var(--mc-gold-tint);
+  border-color: var(--mc-gold);
+}
+
+.metal-chart-scope .mc-heading {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: var(--mc-black);
+}
+
+@media (min-width: 768px) {
+  .metal-chart-scope .mc-heading {
+    font-size: 1.5rem;
+  }
+}
+
+.metal-chart-scope .mc-main-price {
+  font-size: 1.75rem;
+  line-height: 1.05;
+  color: var(--mc-black);
+}
+
+@media (min-width: 768px) {
+  .metal-chart-scope .mc-main-price {
+    font-size: 2rem;
+  }
+}
+
+.metal-chart-scope .mc-muted {
+  color: var(--mc-muted);
+}
+
+.metal-chart-scope .mc-gold-text {
+  color: var(--mc-gold-dark);
+}
+
+.metal-chart-scope .mc-gold-dot {
+  background-color: var(--mc-gold);
+}
+
+.metal-chart-scope .mc-positive {
+  color: var(--mc-positive);
+}
+
+.metal-chart-scope .mc-positive-badge {
+  color: var(--mc-positive);
+  background-color: var(--mc-positive-bg);
+}
+
+.metal-chart-scope .mc-negative {
+  color: var(--mc-negative);
+}
+
+.metal-chart-scope .mc-negative-badge {
+  color: var(--mc-negative);
+  background-color: var(--mc-negative-bg);
+}
+
+.metal-chart-scope .mc-range-active {
+  background-color: var(--mc-black);
+  color: var(--mc-bg);
+}
+
+.metal-chart-scope .mc-range-idle {
+  color: var(--mc-muted);
+}
+
+.metal-chart-scope .mc-range-idle:hover {
+  background-color: var(--mc-surface);
+  color: var(--mc-black);
+}
+
+.metal-chart-scope .mc-compare-active {
+  background-color: var(--mc-gold-tint);
+  border-color: var(--mc-gold);
+  color: var(--mc-gold-dark);
+}
+
+.metal-chart-scope .mc-tooltip {
+  background-color: var(--mc-black);
+  color: var(--mc-bg);
+  border-color: var(--mc-gold-border);
+}
+
+.metal-chart-scope .mc-price-pill {
+  background-color: var(--mc-black);
+  color: var(--mc-bg);
+}
+
+.metal-chart-scope .mc-swatch-gold {
+  background-color: var(--mc-gold);
+}
+
+.metal-chart-scope .mc-swatch-1 {
+  background-color: var(--mc-compare-1);
+}
+
+.metal-chart-scope .mc-swatch-2 {
+  background-color: var(--mc-compare-2);
+}
+
+.metal-chart-scope .mc-swatch-3 {
+  background-color: var(--mc-compare-3);
+}

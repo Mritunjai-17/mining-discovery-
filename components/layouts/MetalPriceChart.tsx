@@ -8,16 +8,25 @@ import InteractiveTickerStrip from "./InteractiveTickerStrip";
 
 function PricesUnavailable() {
   return (
-    <div
-      role="status"
-      aria-label="Metal prices"
+    <section
+      aria-label="Precious Metals Market"
       className="border-editorial-border w-full border-b bg-white"
     >
-      <p className="homepage-container text-editorial-secondary py-2.5 text-xs font-medium">
-        <span className="text-brand-navy font-semibold">Metal prices</span> are temporarily
-        unavailable.
-      </p>
-    </div>
+      <div className="homepage-container flex flex-wrap items-center justify-between gap-2 py-3">
+        <div className="flex items-center gap-2 text-xs">
+          <span className="text-brand-navy font-bold">Precious Metals Market</span>
+          <span aria-hidden="true" className="text-editorial-meta">
+            ·
+          </span>
+          <span className="text-editorial-secondary">
+            Market pricing is temporarily unavailable.
+          </span>
+        </div>
+        <span className="text-editorial-meta text-[11px] font-medium">
+          No synthetic fallback prices displayed
+        </span>
+      </div>
+    </section>
   );
 }
 
