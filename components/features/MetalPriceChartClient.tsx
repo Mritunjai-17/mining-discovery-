@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import type { FocusEvent } from "react";
 import type { MetalChartData } from "@/services/api/metal-prices";
 import "./metal-chart/metal-chart.css";
 import {
@@ -17,6 +18,29 @@ import {
 import CommodityCard from "./metal-chart/CommodityCard";
 import MetalPlotSvg, { type CompareSeriesItem } from "./metal-chart/MetalPlotSvg";
 
+const AUTO_ROTATE_MS = 6000;
+
+function subscribeReducedMotion(callback: () => void) {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function subscribeVisibility(callback: () => void) {
+  document.addEventListener("visibilitychange", callback);
+  return () => document.removeEventListener("visibilitychange", callback);
+}
+
+function getVisibilitySnapshot() {
+  return document.hidden;
+}
+
+const getServerFalse = () => false;
+
 const COMPARE_SERIES_STYLES = [
   { colorVar: "var(--mc-compare-1)", swatchClass: "mc-swatch-1" },
   { colorVar: "var(--mc-compare-2)", swatchClass: "mc-swatch-2" },
@@ -28,6 +52,18 @@ export default function MetalPriceChartClient({ data }: { data: MetalChartData }
   const [range, setRange] = useState<Range>("6M");
   const [compareMode, setCompareMode] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [isHoverPaused, setIsHoverPaused] = useState(false);
+
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getServerFalse
+  );
+  const isTabHidden = useSyncExternalStore(
+    subscribeVisibility,
+    getVisibilitySnapshot,
+    getServerFalse
+  );
 
   // Precompute genuine series and period stats for all available metals
   const metalSummaries = useMemo(() => {
@@ -44,6 +80,28 @@ export default function MetalPriceChartClient({ data }: { data: MetalChartData }
 
   const activeSummary =
     metalSummaries.find((item) => item.metal.symbol === symbol) ?? metalSummaries[0];
+
+  const isRotationActive =
+    !compareMode &&
+    !isHoverPaused &&
+    !isTabHidden &&
+    !prefersReducedMotion &&
+    activeIndex === null &&
+    metalSummaries.length > 1;
+
+  useEffect(() => {
+    if (!isRotationActive) return;
+
+    const timer = window.setInterval(() => {
+      setSymbol((prev) => {
+        const currentIndex = metalSummaries.findIndex((item) => item.metal.symbol === prev);
+        const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % metalSummaries.length : 0;
+        return metalSummaries[nextIndex].metal.symbol;
+      });
+    }, AUTO_ROTATE_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isRotationActive, metalSummaries]);
 
   const compareSeries = useMemo<(CompareSeriesItem & { swatchClass: string })[]>(() => {
     if (!compareMode || !activeSummary) return [];
@@ -115,8 +173,21 @@ export default function MetalPriceChartClient({ data }: { data: MetalChartData }
     setActiveIndex(null);
   };
 
+  const handleBlurCapture = (e: FocusEvent<HTMLElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setIsHoverPaused(false);
+    }
+  };
+
   return (
-    <section aria-label="Precious Metals Market" className="metal-chart-scope w-full border-b">
+    <section
+      aria-label="Precious Metals Market"
+      onMouseEnter={() => setIsHoverPaused(true)}
+      onMouseLeave={() => setIsHoverPaused(false)}
+      onFocusCapture={() => setIsHoverPaused(true)}
+      onBlurCapture={handleBlurCapture}
+      className="metal-chart-scope w-full border-b"
+    >
       <div className="homepage-container py-4 md:py-5">
         {/* Section Header — single compact editorial bar */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -317,7 +388,7 @@ export default function MetalPriceChartClient({ data }: { data: MetalChartData }
           </div>
         </div>
 
-        <p aria-live="polite" className="sr-only">
+        <p aria-live={isRotationActive ? "off" : "polite"} className="sr-only">
           {metal.name} {usdFormatter.format(stats.currentPrice)},{" "}
           {isPositive ? "up" : isNegative ? "down" : "unchanged"}{" "}
           {Math.abs(stats.pctChange).toFixed(2)} percent over{" "}
