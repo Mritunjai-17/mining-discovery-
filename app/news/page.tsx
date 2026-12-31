@@ -137,6 +137,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
               categoryName={activeCategory?.category}
               totalLabel={activeCategory ? `Latest ${activeCategory.category}` : "Latest News"}
               hasHeroItems={hasHero}
+              heroArticles={heroArticles}
             />
           </section>
 

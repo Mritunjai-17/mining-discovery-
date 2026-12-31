@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import OptimizedImage from "./ui/OptimizedImage";
 import FeaturedCarousel from "@/components/features/FeaturedCarousel";
@@ -12,6 +13,8 @@ interface NewsSectionProps {
   articles?: NewsArticle[];
   categoryData?: CategoryWithArticles[];
   ads?: Advertisement[];
+  /** Metal prices, shown at the top of the right sidebar. */
+  marketPanel?: ReactNode;
 }
 
 function CentreSupportingStory({ article }: { article: NewsArticle }) {
@@ -135,6 +138,7 @@ export default function NewsSection({
   articles = [],
   categoryData = [],
   ads = [],
+  marketPanel,
 }: NewsSectionProps) {
   if (!articles || articles.length === 0) {
     return null;
@@ -162,6 +166,12 @@ export default function NewsSection({
   const extraLatest = articles.slice(rightEnd).filter((a) => !usedIds.has(a.documentId));
   const latestNews = [...baseLatest, ...extraLatest];
 
+  // The metal prices panel makes the right column taller, so the
+  // centre column gets one more story from 1024px and a second from 1440px to
+  // end level with it. They
+  // come from the end of the list so no other story changes place.
+  const levellingStories = marketPanel ? articles.slice(rightEnd).slice(-2) : [];
+
   const rightFeatured = rightStories.slice(0, 2);
   const rightCompact = rightStories.slice(2);
 
@@ -171,26 +181,43 @@ export default function NewsSection({
   return (
     <section id="top-stories" className="w-full bg-white py-6 sm:py-8">
       <div className="homepage-container">
-        {/* Three-Column Editorial Grid (DOM order matches mobile reading priority) */}
-        <div className="editorial-grid">
+        {/* Three-column editorial grid. On phones the centre column is flattened and
+            `order` places the metal prices panel straight after the lead story. */}
+        <div className="editorial-grid md:grid-rows-[auto_1fr]">
           {/* 1. Centre Column — Featured & Top Stories (48fr desktop, left col tablet, first mobile) */}
-          <div className="md:col-start-1 md:row-start-1 xl:col-start-2 xl:row-start-1">
-            <FeaturedCarousel slides={featuredSlides} relatedPool={relatedPool} />
+          <div className="contents md:col-start-1 md:row-span-2 md:row-start-1 md:block xl:col-start-2">
+            <div className="order-1 min-w-0">
+              <FeaturedCarousel slides={featuredSlides} relatedPool={relatedPool} />
+            </div>
 
             {supportingStories.length > 0 && (
-              <div className="space-y-6">
+              <div className="order-3 min-w-0 space-y-6">
                 {supportingStories.map((story) => (
                   <CentreSupportingStory key={story.documentId} article={story} />
+                ))}
+                {levellingStories.map((story, index) => (
+                  <div
+                    key={story.documentId}
+                    className={index === 0 ? "hidden lg:block" : "hidden min-[1440px]:block"}
+                  >
+                    <CentreSupportingStory article={story} />
+                  </div>
                 ))}
               </div>
             )}
           </div>
 
+          {marketPanel && (
+            <div className="order-2 min-w-0 md:col-start-2 md:row-start-1 xl:col-start-3">
+              {marketPanel}
+            </div>
+          )}
+
           {/* 2. Left Column — Latest News (20fr desktop, full-width 2-col tablet, second mobile) */}
           {latestNews.length > 0 && (
             <aside
               aria-label="Latest News"
-              className="border-editorial-border border-t pt-6 md:col-span-2 md:row-start-2 xl:relative xl:col-span-1 xl:col-start-1 xl:row-start-1 xl:min-h-[32rem] xl:self-stretch xl:border-t-0 xl:pt-0"
+              className="border-editorial-border order-4 border-t pt-6 md:col-span-2 md:row-start-3 xl:relative xl:col-span-1 xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:min-h-[32rem] xl:self-stretch xl:border-t-0 xl:pt-0"
             >
               <LatestNewsFeed articles={latestNews} initialCount={6} fillColumn />
             </aside>
@@ -199,7 +226,7 @@ export default function NewsSection({
           {/* 3. Right Column — Secondary News & Trending Stories (32fr desktop, right col tablet, third mobile) */}
           <aside
             aria-label="Trending and Market Stories"
-            className="border-editorial-border border-t pt-6 md:col-start-2 md:row-start-1 md:self-stretch md:border-t-0 md:pt-0 xl:col-start-3 xl:row-start-1"
+            className="border-editorial-border order-5 border-t pt-6 md:col-start-2 md:row-start-2 md:self-stretch md:border-t-0 md:pt-0 xl:col-start-3"
           >
             {rightFeatured.length > 0 && (
               <div className="space-y-6">
@@ -219,16 +246,11 @@ export default function NewsSection({
 
             {/* Sticky so any height left in this column is spent keeping the ad in view */}
             {verticalAds.length > 0 && (
-              <div className="border-editorial-border mt-6 border-t pt-5 md:sticky md:top-[88px]">
-                <p className="text-editorial-meta mb-2 text-[11px] font-medium tracking-wider uppercase">
-                  Advertisement
-                </p>
+              <div className="mt-6 md:sticky md:top-[88px]">
                 <AnimatedAdBanner
                   ads={verticalAds}
-                  imageClassName="object-contain"
-                  sizes="(max-width: 1024px) 100vw, 24rem"
-                  fitToImage
-                  fallbackAspectRatio="9 / 16"
+                  maxWidth={480}
+                  sizes="(max-width: 768px) 95vw, 480px"
                 />
               </div>
             )}
@@ -237,19 +259,8 @@ export default function NewsSection({
 
         {/* Horizontal Ad Strip */}
         {horizontalAds.length > 0 && (
-          <div className="border-editorial-border mt-10 border-y py-6">
-            <p className="text-editorial-meta mb-2 text-[11px] font-medium tracking-wider uppercase">
-              Advertisement
-            </p>
-            <div className="mx-auto max-w-5xl max-sm:-mx-[clamp(16px,3vw,40px)]">
-              <AnimatedAdBanner
-                ads={horizontalAds}
-                imageClassName="object-contain"
-                sizes="(max-width: 1280px) 100vw, 64rem"
-                fitToImage
-                fallbackAspectRatio="16 / 3"
-              />
-            </div>
+          <div className="mt-8">
+            <AnimatedAdBanner ads={horizontalAds} sizes="(max-width: 1600px) 95vw, 1520px" />
           </div>
         )}
 

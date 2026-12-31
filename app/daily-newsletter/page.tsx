@@ -107,13 +107,11 @@ export default async function DailyNewsletterPage() {
               )}
 
               {verticalAds.length > 0 && (
-                <div className="relative mt-12 w-full">
+                <div className="mt-8">
                   <AnimatedAdBanner
                     ads={verticalAds}
-                    imageClassName="object-contain"
-                    sizes="(max-width: 1024px) 100vw, 22rem"
-                    fitToImage
-                    fallbackAspectRatio="9 / 16"
+                    maxWidth={480}
+                    sizes="(max-width: 512px) 95vw, 480px"
                   />
                 </div>
               )}

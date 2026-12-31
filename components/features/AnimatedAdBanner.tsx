@@ -3,115 +3,104 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import type { Advertisement } from "@/services/api/advertisements";
-import { cn } from "@/lib/utils";
+
+const ROTATE_MS = 3000;
 
 interface AnimatedAdBannerProps {
   ads: Advertisement[];
+  /** Displayed width at each breakpoint, so the browser picks the right file. */
+  sizes: string;
+  /** Extra width limit in px, e.g. to stop square ads filling a tablet. */
+  maxWidth?: number;
   className?: string;
-  imageClassName?: string;
-  sizes?: string;
-  fitToImage?: boolean;
-  fallbackAspectRatio?: string;
 }
 
+/**
+ * Labelled advertisement slot that cross-fades through its ads.
+ *
+ * The frame fills its container but never exceeds the largest ad's natural
+ * width, and takes the ratio of the tallest ad. So every ad is shown whole, none
+ * is enlarged, and the page does not move when the next one comes in.
+ */
 export default function AnimatedAdBanner({
   ads,
+  sizes,
+  maxWidth = Infinity,
   className = "",
-  imageClassName = "object-cover",
-  sizes = "(max-width: 1024px) 100vw, 48rem",
-  fitToImage = false,
-  fallbackAspectRatio = "1 / 1",
 }: AnimatedAdBannerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isExiting, setIsExiting] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (ads.length <= 1) return;
-
-    let timeout: ReturnType<typeof setTimeout> | undefined;
-    const interval = setInterval(() => {
-      setIsExiting(true);
-      timeout = setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % ads.length);
-        setIsExiting(false);
-      }, 450);
-    }, 3000);
-
-    return () => {
-      clearInterval(interval);
-      clearTimeout(timeout);
-    };
-  }, [ads.length]);
+    if (ads.length <= 1 || isPaused) return;
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % ads.length);
+    }, ROTATE_MS);
+    return () => clearInterval(timer);
+  }, [ads.length, isPaused]);
 
   if (ads.length === 0) return null;
 
-  const currentAd = ads[currentIndex];
-  const visibleCount = Math.min(ads.length, 3);
-  const imageAspectRatio =
-    currentAd.imageWidth > 0 && currentAd.imageHeight > 0
-      ? `${currentAd.imageWidth} / ${currentAd.imageHeight}`
-      : fallbackAspectRatio;
+  const safeIndex = currentIndex < ads.length ? currentIndex : 0;
+  const nextIndex = (safeIndex + 1) % ads.length;
+  const previousIndex = (safeIndex - 1 + ads.length) % ads.length;
+
+  const measured = ads.filter((ad) => ad.imageWidth > 0 && ad.imageHeight > 0);
+  const widest = Math.max(0, ...measured.map((ad) => ad.imageWidth));
+  const aspectRatio =
+    measured.length > 0 ? Math.min(...measured.map((ad) => ad.imageWidth / ad.imageHeight)) : 1;
+  const frameWidth = Math.min(widest || Infinity, maxWidth);
 
   return (
     <div
-      className={`relative w-full ${className}`}
-      style={{ paddingBottom: `${(visibleCount - 1) * 10}px` }}
+      className={`mx-auto w-full ${className}`.trim()}
+      style={{ maxWidth: Number.isFinite(frameWidth) ? frameWidth : undefined }}
     >
-      {/* The ratio sits on the ad itself, not the padded wrapper, so the image
-          always fills the full width at its own proportions. */}
+      <p className="text-editorial-meta mb-2 text-center text-[11px] leading-4 font-medium tracking-wider uppercase">
+        Advertisement
+      </p>
       <div
-        className="relative h-full"
-        style={{ aspectRatio: fitToImage ? imageAspectRatio : undefined }}
+        data-ad-frame
+        className="relative w-full"
+        style={{ aspectRatio }}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocus={() => setIsPaused(true)}
+        onBlur={() => setIsPaused(false)}
       >
         {ads.map((ad, index) => {
-          const offset = (index - currentIndex + ads.length) % ads.length;
-
-          if (offset >= 3) return null;
-
-          const isTop = offset === 0;
-          const isMid = offset === 1;
-
-          const translateX = isTop ? "0px" : isMid ? "8px" : "16px";
-          const translateY = isTop ? "0px" : isMid ? "8px" : "16px";
-          const scale = isTop ? 1 : isMid ? 0.97 : 0.94;
-          const opacity = isTop ? (isExiting ? 0 : 1) : isMid ? 0.75 : 0.5;
-          const zIndex = isTop ? 30 : isMid ? 20 : 10;
-
+          // Only the outgoing, current and upcoming ads need to be in the page
+          if (index !== safeIndex && index !== nextIndex && index !== previousIndex) return null;
+          const isCurrent = index === safeIndex;
+          const hasLink = ad.link !== "#";
           return (
-            <div
+            <a
               key={ad.id}
-              className={cn("absolute inset-0 overflow-hidden rounded-lg shadow-md", {
-                "pointer-events-none": !isTop,
-              })}
+              href={hasLink ? ad.link : undefined}
+              target={hasLink ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              aria-label={ad.altText}
+              inert={!isCurrent}
+              // An ad smaller than the frame stays at its natural size, centred
               style={{
-                zIndex,
-                transform: `translateX(${translateX}) translateY(${translateY}) scale(${scale})`,
-                opacity,
-                transition: isTop
-                  ? "transform 450ms cubic-bezier(0.4,0,0.2,1), opacity 450ms ease"
-                  : "transform 450ms cubic-bezier(0.4,0,0.2,1), opacity 450ms ease",
-                transformOrigin: "left center",
+                maxWidth: ad.imageWidth || undefined,
+                maxHeight: ad.imageHeight || undefined,
               }}
+              className={`absolute inset-0 m-auto transition-opacity duration-500 ${
+                isCurrent ? "opacity-100" : "opacity-0"
+              }`}
             >
-              <a
-                href={ad.link !== "#" ? ad.link : undefined}
-                target={ad.link !== "#" ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                className="relative block h-full w-full"
-                aria-label={ad.altText}
-                tabIndex={isTop ? 0 : -1}
-                aria-hidden={!isTop}
-              >
+              <picture>
+                {ad.imageSrcSet && <source srcSet={ad.imageSrcSet} sizes={sizes} />}
                 <Image
                   src={ad.image}
                   alt={ad.altText}
                   fill
-                  className={imageClassName}
                   sizes={sizes}
-                  priority={isTop}
+                  className="object-contain"
                 />
-              </a>
-            </div>
+              </picture>
+            </a>
           );
         })}
       </div>
