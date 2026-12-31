@@ -180,3 +180,14 @@ export function formatSignedUsd(amount: number): string {
   if (amount < 0) return `-${usdFormatter.format(Math.abs(amount))}`;
   return usdFormatter.format(0);
 }
+
+/**
+ * Percentage change between the two newest snapshots. Null when they are more
+ * than a long weekend apart, so a data gap is never shown as a daily move.
+ */
+export function computeDailyChange(allPoints: PricePoint[]): number | null {
+  const last = allPoints[allPoints.length - 1];
+  const prior = allPoints[allPoints.length - 2];
+  if (!last || !prior || prior.price <= 0 || last.time - prior.time > 4 * DAY_MS) return null;
+  return ((last.price - prior.price) / prior.price) * 100;
+}

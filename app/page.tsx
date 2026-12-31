@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import MetalPricesPanel from "@/components/features/MetalPricesPanel";
 import NewsSection from "@/components/NewsSection";
 import EditorsPicks from "@/components/EditorsPicks";
 import WorldTopNews from "@/components/WorldTopNews";
@@ -36,24 +37,18 @@ export default async function Home() {
     <main className="bg-background">
       <h1 className="sr-only">Mining Discovery - The First Choice for Mining News and Insights</h1>
       <div id="magazine">
-        <NewsSection articles={articles} categoryData={newsSectionCategories} ads={ads} />
+        <NewsSection
+          articles={articles}
+          categoryData={newsSectionCategories}
+          ads={ads}
+          marketPanel={<MetalPricesPanel />}
+        />
       </div>
 
       {horizontalAds.length > 0 && (
-        <div className="border-editorial-border border-t bg-white py-6">
+        <div className="border-editorial-border border-t bg-white py-8">
           <div className="homepage-container">
-            <p className="text-editorial-meta mb-2 text-[11px] font-medium tracking-wider uppercase">
-              Advertisement
-            </p>
-            <div className="mx-auto max-w-5xl max-sm:-mx-[clamp(16px,3vw,40px)]">
-              <AnimatedAdBanner
-                ads={horizontalAds}
-                imageClassName="object-contain"
-                sizes="(max-width: 1280px) 100vw, 64rem"
-                fitToImage
-                fallbackAspectRatio="16 / 5"
-              />
-            </div>
+            <AnimatedAdBanner ads={horizontalAds} sizes="(max-width: 1600px) 95vw, 1520px" />
           </div>
         </div>
       )}

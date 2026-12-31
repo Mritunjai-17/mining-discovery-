@@ -5,6 +5,9 @@ export interface Advertisement {
   id: number;
   documentId: string;
   image: string;
+  /** Every available size of the image, for responsive loading. */
+  imageSrcSet: string;
+  /** Natural size of the original upload. */
   imageWidth: number;
   imageHeight: number;
   altText: string;
@@ -17,12 +20,23 @@ function toAdvertisement(item: StrapiAdvertisement): Advertisement {
   const bestFormat = img?.formats?.large || img?.formats?.medium || img?.formats?.small || null;
   const best = bestFormat?.url || img?.url || null;
 
+  // The original is included because the generated sizes stop at 1000px, which
+  // is narrower than a full-width banner slot.
+  const imageSrcSet = [img?.formats?.small, img?.formats?.medium, img?.formats?.large, img]
+    .flatMap((file) =>
+      file?.url && file.width > 0
+        ? [`${encodeURI(getStrapiImageUrl(file.url))} ${file.width}w`]
+        : []
+    )
+    .join(", ");
+
   return {
     id: item.id,
     documentId: item.documentId,
     image: getStrapiImageUrl(best),
-    imageWidth: bestFormat?.width ?? img?.width ?? 0,
-    imageHeight: bestFormat?.height ?? img?.height ?? 0,
+    imageSrcSet,
+    imageWidth: img?.width ?? bestFormat?.width ?? 0,
+    imageHeight: img?.height ?? bestFormat?.height ?? 0,
     altText: item.alt_text ?? "Advertisement",
     link: item.ad_url ?? "#",
     verticalBanner: item.vertical_banner === true,

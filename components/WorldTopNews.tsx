@@ -372,20 +372,7 @@ export default function WorldTopNews({
               ))}
 
               {showAd && (
-                <div className="border-editorial-border border-y py-5">
-                  <p className="text-editorial-meta mb-2 text-[11px] font-medium tracking-wider uppercase">
-                    Advertisement
-                  </p>
-                  <div className="mx-auto max-w-5xl max-sm:-mx-[clamp(16px,3vw,40px)]">
-                    <AnimatedAdBanner
-                      ads={horizontalAds}
-                      imageClassName="object-contain"
-                      sizes="(max-width: 1280px) 100vw, 64rem"
-                      fitToImage
-                      fallbackAspectRatio="16 / 3"
-                    />
-                  </div>
-                </div>
+                <AnimatedAdBanner ads={horizontalAds} sizes="(max-width: 1600px) 95vw, 1520px" />
               )}
 
               {/* Spotlight / Last Main Category */}

@@ -237,18 +237,11 @@ export default function NewsEditorialSidebar({
         {/* 6. Vertical advertisement banner (existing functionality) */}
         {verticalAds.length > 0 && (
           <div className="border-news-rule border-t pt-6">
-            <p className="text-news-meta mb-3 text-center text-xs tracking-widest uppercase">
-              Advertisement
-            </p>
-            <div className="relative w-full">
-              <AnimatedAdBanner
-                ads={verticalAds}
-                imageClassName="object-contain"
-                sizes="(max-width: 1024px) 100vw, 22rem"
-                fitToImage
-                fallbackAspectRatio="9 / 16"
-              />
-            </div>
+            <AnimatedAdBanner
+              ads={verticalAds}
+              maxWidth={480}
+              sizes="(max-width: 512px) 95vw, 480px"
+            />
           </div>
         )}
       </div>

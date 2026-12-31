@@ -34,6 +34,8 @@ interface MetalPlotSvgProps {
   compareSeries: CompareSeriesItem[];
   activeIndex: number | null;
   onActiveIndexChange: (index: number | null) => void;
+  /** Sidebar size: shorter plot, thinner line and fewer gridlines. */
+  compact?: boolean;
 }
 
 const PAD_TOP = 10;
@@ -50,6 +52,7 @@ export default function MetalPlotSvg({
   compareSeries,
   activeIndex,
   onActiveIndexChange,
+  compact = false,
 }: MetalPlotSvgProps) {
   const gradientId = useId();
   const plotRef = useRef<HTMLDivElement>(null);
@@ -118,7 +121,7 @@ export default function MetalPlotSvg({
 
   const currentY = compareMode ? null : yOf(currentPrice);
 
-  const rawTicks = niceTicks(yMin, yMax, 4).filter(
+  const rawTicks = niceTicks(yMin, yMax, compact ? 2 : 4).filter(
     (v) => yOf(v) > PAD_TOP + 8 && yOf(v) < baseY - 6
   );
   const yTicks = rawTicks.length > 5 ? rawTicks.filter((_, i) => i % 2 === 0) : rawTicks;
@@ -205,7 +208,9 @@ export default function MetalPlotSvg({
       }}
       onKeyDown={onKeyDown}
       onBlur={() => onActiveIndexChange(null)}
-      className="focus-visible:outline-brand-gold relative h-40 w-full cursor-crosshair touch-pan-y select-none focus-visible:outline-2 focus-visible:outline-offset-2 sm:h-44 lg:h-45"
+      className={`focus-visible:outline-brand-gold relative w-full cursor-crosshair touch-pan-y select-none focus-visible:outline-2 focus-visible:outline-offset-2 ${
+        compact ? "h-36" : "h-40 sm:h-44 lg:h-45"
+      }`}
     >
       {!size && (
         <div aria-hidden="true" className="flex h-full w-full flex-col justify-between py-4 pr-16">
@@ -304,7 +309,7 @@ export default function MetalPlotSvg({
                   d={linePath}
                   fill="none"
                   stroke="var(--mc-gold)"
-                  strokeWidth="2"
+                  strokeWidth={compact ? 1.5 : 2}
                   strokeLinejoin="round"
                   strokeLinecap="round"
                 />

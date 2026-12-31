@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Loader2, RefreshCw } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Loader2, RefreshCw } from "lucide-react";
 import { useInfiniteFeed } from "@/hooks/useInfiniteFeed";
 import { fetchMoreArticles } from "@/app/actions/news";
 import ArticleImage from "@/components/features/news/ArticleImage";
@@ -18,9 +18,43 @@ interface NewsEditorialFeedProps {
   categoryName?: string;
   totalLabel?: string;
   hasHeroItems?: boolean;
+  /** Stories already shown above the feed, so later pages never repeat them. */
+  heroArticles?: NewsArticle[];
 }
 
 const PAGE_SIZE_ARTICLE = 10;
+/** Pages loaded on scroll before the reader is offered a "Load more" button. */
+const MAX_AUTO_PAGES = 2;
+const NO_ARTICLES: NewsArticle[] = [];
+
+/** Some stories are entered twice in the CMS under different ids. */
+const getStoryKey = (article: NewsArticle) => `${article.slug}|${article.date}`;
+
+function EndOfNews() {
+  const backToTop = () => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+  };
+
+  return (
+    <div className="py-10 text-center">
+      <div className="flex items-center gap-4">
+        <div className="bg-news-rule h-px flex-1" />
+        <p className="text-news-meta shrink-0 text-xs font-semibold tracking-widest uppercase">
+          End of news
+        </p>
+        <div className="bg-news-rule h-px flex-1" />
+      </div>
+      <button type="button" onClick={backToTop} className={`${feedButton} mt-5`}>
+        <ArrowUp className="size-3.5" aria-hidden="true" />
+        Back to top
+      </button>
+    </div>
+  );
+}
+
+const feedButton =
+  "border-news-rule-strong text-brand-navy hover:border-brand-gold inline-flex items-center gap-1.5 rounded-xs border bg-white px-5 py-2.5 text-xs font-semibold tracking-wider uppercase transition-colors";
 
 function getHref(slug: string, categorySlug?: string): string {
   return categorySlug ? `/news/${slug}?category=${categorySlug}` : `/news/${slug}`;
@@ -265,24 +299,29 @@ export default function NewsEditorialFeed({
   categoryName,
   totalLabel,
   hasHeroItems = false,
+  heroArticles = NO_ARTICLES,
 }: NewsEditorialFeedProps) {
   const fetchFn = useCallback(
     async (page: number) => {
       const res = await fetchMoreArticles(page, PAGE_SIZE_ARTICLE, categorySlug);
+      // The API layer reports a failed request as zero pages. Treat it as an
+      // error, so it is not mistaken for the end of the news.
+      if (res.pageCount === 0) throw new Error(`News page ${page} could not be loaded`);
       return { items: res.articles, pageCount: res.pageCount };
     },
     [categorySlug]
   );
 
-  const { items, loading, hasMore, sentinelRef } = useInfiniteFeed(
+  const { items, loading, hasMore, failed, autoLoad, loadMore, sentinelRef } = useInfiniteFeed(
     initialArticles,
     initialPageCount,
     fetchFn,
-    [categorySlug]
+    [categorySlug],
+    { maxAutoPages: MAX_AUTO_PAGES, getKey: getStoryKey, exclude: heroArticles }
   );
 
   if (items.length === 0) {
-    if (hasHeroItems) return null;
+    if (hasHeroItems) return <EndOfNews />;
 
     return (
       <div className="bg-news-surface border-news-rule rounded-xs border px-6 py-14 text-center">
@@ -415,15 +454,20 @@ export default function NewsEditorialFeed({
         </div>
       )}
 
-      {!hasMore && items.length > 0 && (
-        <div className="flex items-center gap-4 py-10">
-          <div className="bg-news-rule h-px flex-1" />
-          <span className="text-news-meta shrink-0 text-xs font-semibold tracking-widest uppercase">
-            End of Dispatch
-          </span>
-          <div className="bg-news-rule h-px flex-1" />
+      {hasMore && !autoLoad && !loading && (
+        <div className="py-10 text-center">
+          {failed && (
+            <p className="text-news-muted mb-4 text-sm" role="alert">
+              More stories could not be loaded.
+            </p>
+          )}
+          <button type="button" onClick={() => void loadMore()} className={feedButton}>
+            {failed ? "Try again" : "Load more stories"}
+          </button>
         </div>
       )}
+
+      {!hasMore && <EndOfNews />}
     </div>
   );
 }

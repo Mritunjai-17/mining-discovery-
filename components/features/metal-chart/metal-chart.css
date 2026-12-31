@@ -147,3 +147,19 @@
 .metal-chart-scope .mc-swatch-3 {
   background-color: var(--mc-compare-3);
 }
+
+/* Homepage sidebar panel: exact brand palette */
+.metal-chart-scope.metal-panel {
+  --mc-gold: #b79347;
+  --mc-black: #1c1a19;
+}
+
+.metal-panel .mc-row:hover {
+  background-color: var(--mc-surface);
+}
+
+.metal-panel .mc-row-selected,
+.metal-panel .mc-row-selected:hover {
+  background-color: var(--mc-gold-tint);
+  box-shadow: inset 2px 0 0 var(--mc-gold);
+}
